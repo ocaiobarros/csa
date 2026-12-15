@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSA-Infra+ Money — Seu assistente pessoal no WhatsApp</title>
+    <meta name="description" content="Controle suas finanças pelo WhatsApp com o CSA-Infra+ Money. O jeito mais fácil de registrar gastos e receitas direto do celular. 🧉" />
+    <meta name="author" content="CB67 Labs" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#006A7C" />
+    <!-- Aplica o tema salvo ANTES do React montar, evitando flash de tela clara
+         para quem escolheu o modo escuro. Casa com o storageKey do next-themes. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("csa-infra-theme");
+          var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <meta property="og:title" content="CSA-Infra+ Money — Gestão Financeira pelo WhatsApp" />
+    <meta property="og:description" content="Controle suas finanças pelo WhatsApp. Registre gastos e receitas direto do celular e acompanhe tudo no Dashboard." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/favicon.png" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CSA-Infra+ Money" />
+    <meta name="twitter:description" content="Gestão financeira pelo WhatsApp 🧉" />
+    <meta name="twitter:image" content="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

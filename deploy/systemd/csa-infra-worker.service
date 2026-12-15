@@ -1,0 +1,33 @@
+[Unit]
+Description=CSA-Infra+ Money · worker daemon de ingestão (LISTEN/NOTIFY + fila Postgres)
+After=csa-infra-api.service postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=csa-infra
+Group=csa-infra
+WorkingDirectory=/opt/csa-infra/server
+EnvironmentFile=/etc/csa-infra/server.env
+Environment=WORKER_KIND=all
+ExecStart=/usr/bin/node /opt/csa-infra/server/dist/worker.js
+Restart=always
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=20
+# Limites de recurso (heavy/Vision pode alocar) — medidos, não arbitrários.
+MemoryMax=1500M
+TasksMax=256
+# TM-018: hardening — o worker processa uploads NÃO-confiáveis (PDF/imagem de
+# clientes via poppler/sharp). Espelha o endurecimento do csa-infra-api.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/csa-infra
+
+[Install]
+WantedBy=multi-user.target

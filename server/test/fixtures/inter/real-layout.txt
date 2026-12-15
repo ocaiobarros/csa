@@ -1,0 +1,33 @@
+                                                                                                                Solicitado em: 15/08/2026 - 19h29
+
+
+
+
+FULANO DE TAL
+CPF/CNPJ: 111.222.333-44, Instituição: Banco Inter, Agência: 0001-9, Conta: 12345678-0
+Período: 15/07/2026 a 17/07/2026
+
+
+Saldo total                Saldo disponível:   Saldo bloqueado:
+R$ 65,00                   R$ 65,00            R$ 0,00
+(bloqueado + disponível)
+
+
+
+
+ 16 de Julho de 2026 Saldo do dia: R$ 60,00                                                             Valor          Saldo por transação
+
+
+ Pix recebido: "EMPRESA EXEMPLO LTDA 11111111000111"                                               R$ 100,00                        R$ 110,00
+
+ Compra no debito: "No estabelecimento MERCADO EXEMPLO CAMPO GRANDE BRA"                            -R$ 50,00                         R$ 60,00
+
+
+ 17 de Julho de 2026 Saldo do dia: R$ 65,00
+
+
+ Compra no debito: "No estabelecimento POSTO EXEMPLO CAMPO GRANDE BRA"                              -R$ 20,00                         R$ 40,00
+
+ Pix recebido: "Cp :00000000-BELTRANO DE SOUZA"                                                     R$ 30,00                         R$ 70,00
+
+ Compra no debito: "No estabelecimento FARMACIA EXEMPLO CAMPO GRANDE BRA"                            -R$ 5,00                         R$ 65,00

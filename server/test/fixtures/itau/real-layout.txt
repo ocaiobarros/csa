@@ -1,0 +1,151 @@
+                                                                CAIO BARROS FIGUEIREDO        038.245.161-95    agência: 0939   conta: 084420-5
+
+
+
+
+saldo em conta              Limite da Conta utilizado               Limite da Conta disponível                 Limite da Conta total *
+R$ -69,13                   R$ 69,13                                R$ 2.130,87                                R$ 2.200,00
+
+                                     * Total contratado. O uso do Limite da Conta e Limite da Conta adicional poderá ter cobrança de juros + IOF.
+
+
+extrato conta / lançamentos
+período de visualização: 01/01/2026 até 30/06/2026                                                          emitido em: 09/08/2026       17:57:52
+
+
+data             lançamentos                                                                            valor (R$)                 saldo (R$)
+
+09/08/2026 SALDO DO DIA                                                                                                                 -69,13
+29/06/2026 PIX QRS Parks Entre27/06                                                                       -300,00
+29/06/2026 PIX QRS DETRAN MS27/06                                                                       -3.189,99
+29/06/2026 PIX QRS GLOBALPOWER28/06                                                                        -742,26
+29/06/2026 PIX TRANSF CAIO BA28/06                                                                    -18.208,00
+29/06/2026 REND PAGO APLIC AUT MAIS                                                                             0,03
+29/06/2026 SALDO DO DIA                                                                                                                   0,91
+26/06/2026 REMUNERACAO/SALARIO rescisao_contra                                                          37.441,13
+26/06/2026 PIX TRANSF CAIO BA26/06                                                                    -15.000,00
+26/06/2026 SALDO DO DIA                                                                                                            22.441,13
+08/06/2026 SALDO DO DIA                                                                                                                   0,00
+08/06/2026 PIX TRANSF CAIO BA06/06                                                                       2.587,80
+08/06/2026 FATURA PAGA ITAU MULTIPL                                                                     -2.587,80
+05/06/2026 REMUNERACAO/SALARIO                                                                           7.539,70
+05/06/2026 PIX TRANSF CAIO BA05/06                                                                      -7.466,51
+05/06/2026 SALDO DO DIA                                                                                                                   0,00
+02/06/2026 TAR PACOTE ITAU MAI/26                                                                           -55,70
+02/06/2026 SEGURO CARTAO                                                                                       -9,90
+02/06/2026 IOF                                                                                                 -1,86
+02/06/2026 SALDO DO DIA                                                                                                                 -73,19
+01/06/2026 JUROS LIMITE DA CONTA                                                                               -5,74
+01/06/2026 SALDO DO DIA                                                                                                                  -5,73
+12/05/2026 PIX TRANSF CAIO BA12/05                                                                      -2.031,33
+12/05/2026 REND PAGO APLIC AUT MAIS                                                                             0,01
+12/05/2026 SALDO DO DIA                                                                                                                   0,01
+11/05/2026 PIX QRS SHPP BRASIL09/05                                                                         -71,50
+11/05/2026 PIX QRS CLARO10/05                                                                              -319,80
+11/05/2026 PIX QRS ENERGISA MS10/05                                                                        -110,58
+11/05/2026 PIX QRS CLIENT CO S10/05                                                                         -96,58
+11/05/2026 PIX TRANSF EDILEIA11/05    -400,00
+11/05/2026 PIX TRANSF CAIO BA11/05      -50,00
+11/05/2026 PIX QRS RR COMERCIO11/05     -37,95
+11/05/2026 REND PAGO APLIC AUT MAIS       0,01
+11/05/2026 EST ITAU MC 4545-1945       1.791,48
+11/05/2026 ITAU MC 4545-1945          -1.791,48
+11/05/2026 SALDO DO DIA                           2.031,33
+08/05/2026 REMUNERACAO/SALARIO        7.719,84
+08/05/2026 PIX TRANSF Caio Ba08/05     -885,00
+08/05/2026 FATURA PAGA ITAU MULTIPL   -1.791,48
+08/05/2026 PAG BOLETO BANCO TOYOTA    -1.437,69
+08/05/2026 PIX QRS ONNOW PLAY08/05      -24,99
+08/05/2026 SALDO DO DIA                           3.117,73
+06/05/2026 PIX QRS LOCA MANIA 06/05     -83,00
+06/05/2026 PIX QRS 60.398.640 06/05     -60,00
+06/05/2026 SALDO DO DIA                           -462,95
+05/05/2026 PIX TRANSF CAIO BA05/05      -80,00
+05/05/2026 PIX TRANSF ARIANE 05/05      -50,00
+05/05/2026 IOF                           -0,03
+05/05/2026 SALDO DO DIA                            -319,95
+04/05/2026 PIX TRANSF CAIO BA03/05     -180,00
+04/05/2026 SEGURO CARTAO                 -9,90
+04/05/2026 JUROS LIMITE DA CONTA         -0,04
+04/05/2026 SALDO DO DIA                           -189,92
+29/04/2026 PIX ORIGEM CARTAO 8517        13,90
+29/04/2026 PIX CARTAO EBANX29/04        -13,90
+29/04/2026 SALDO DO DIA                              0,02
+20/04/2026 FATURA PAGA ITAU MULTIPL   -1.366,92
+20/04/2026 REND PAGO APLIC AUT MAIS       0,06
+20/04/2026 SALDO DO DIA                              0,02
+09/04/2026 PIX QRS ESAPIENS TE09/04     -19,99
+09/04/2026 PIX QRS ESAPIENS TE09/04     -19,90
+09/04/2026 SALDO DO DIA                           1.366,88
+08/04/2026 PIX TRANSF Mayara 08/04     -180,00
+08/04/2026 SALDO DO DIA                           1.406,77
+07/04/2026 PIX QRS STOCK MINIM07/04      -5,00
+07/04/2026 PIX TRANSF CAIO BA07/04     -234,48
+07/04/2026 FATURA PAGA ITAU MULTIPL    -398,00
+07/04/2026 PIX QRS CLARO07/04          -319,80
+07/04/2026 PIX QRS TIM S A07/04         -34,99
+07/04/2026 PIX QRS TIM S A07/04         -34,99
+07/04/2026 PIX QRS ENERGISA MS07/04    -104,82
+07/04/2026 PIX TRANSF CAIO BA07/04    -4.930,00
+07/04/2026 PIX QRS SHPP BRASIL07/04      -71,00
+07/04/2026 REND PAGO APLIC AUT MAIS        0,01
+07/04/2026 SALDO DO DIA                           1.586,77
+06/04/2026 PIX TRANSF CAIO BA05/04      506,75
+06/04/2026 FATURA PAGA ITAU MULTIPL     -496,61
+06/04/2026 REMUNERACAO/SALARIO         7.719,84
+06/04/2026 SALDO DO DIA                           7.719,84
+02/04/2026 SEGURO CARTAO                  -9,90
+02/04/2026 IOF                            -0,07
+02/04/2026 SALDO DO DIA                             -10,14
+01/04/2026 JUROS LIMITE DA CONTA          -0,17
+01/04/2026 SALDO DO DIA                              -0,17
+31/03/2026 PIX TRANSF CAIO BA31/03      292,94
+31/03/2026 FATURA PAGA ITAU MULTIPL     -292,94
+31/03/2026 SALDO DO DIA                              0,00
+23/03/2026 PIX QRS DEVILLE HOT21/03     -111,10
+23/03/2026 PIX QRS CAFE CRISTA22/03      -23,00
+23/03/2026 PIX TRANSF LEANDRO22/03      -84,00
+23/03/2026 PIX QRS IFOOD.COM A23/03     -167,78
+23/03/2026 FATURA PAGA ITAU MULTIPL     -835,79
+23/03/2026 PIX QRS CHURRASCARI22/03      -22,90
+23/03/2026 REND PAGO APLIC AUT MAIS        0,01
+23/03/2026 SALDO DO DIA                              0,00
+19/03/2026 PIX QRS STOCK MINIM19/03      -18,50
+19/03/2026 SALDO DO DIA                           1.244,56
+18/03/2026 PIX TRANSF CAIO BA18/03     1.272,60
+18/03/2026 SALDO DO DIA                           1.263,06
+12/03/2026 TBI 0939.84420-5              82,95
+12/03/2026 SALDO DO DIA                              -9,54
+12/03/2026 PIX QRS CANIL LANCH12/03      -92,50
+09/03/2026 PIX TRANSF CAIO BA09/03    -5.067,22
+09/03/2026 REND PAGO APLIC AUT MAIS        0,01
+09/03/2026 SALDO DO DIA                              0,01
+06/03/2026 REMUNERACAO/SALARIO        5.066,46
+06/03/2026 SALDO DO DIA                           5.067,22
+03/03/2026 TBI 0939.84420-5               11,00
+03/03/2026 IOF                           -0,04
+03/03/2026 SALDO DO DIA                              0,76
+02/03/2026 SEGURO CARTAO                  -9,90
+02/03/2026 JUROS LIMITE DA CONTA          -0,39
+02/03/2026 SALDO DO DIA                             -10,20
+18/02/2026 TBI 0939.84420-5                                                                                    9,99
+18/02/2026 SALDO DO DIA                                                                                                                   0,09
+02/02/2026 SEGURO CARTAO                                                                                      -9,90
+02/02/2026 SALDO DO DIA                                                                                                                  -9,90
+31/12/2025        SALDO DO DIA                                                                                                            0,00
+
+
+Aviso!
+Os saldos acima são baseados nas informações disponíveis até esse instante e poderão ser alterados a qualquer momento em função de novos
+lançamentos. Operação pós-fixada: valor meramente indicativo. O valor do débito será determinado na data de liquidação da operação,
+conforme contratado. Consulte a última versão das Condições Gerais da sua Conta Universitária Itaú e dos Serviços no site www.itau.com.br
+/contacorrente/conveniencia. Conforme Resolução 4.292/13 do CMN/BANCEN, as operações de crédito podem ser transferidas para outra
+instituição Financeira por meio da Portabilidade. Para mais informações, consulte: www.itau.com.br no menu: Serviços>Portabilidade de crédito
+
+
+Consultas, informações e serviços transacionais, acesse itau.com.br ou ligue 4004 4828 (capitais e regiões metropolitanas) ou 0800 970 4828
+(demais localidades), todos os dias, 24 horas por dia ou procure sua agência. Reclamações, cancelamentos e informações gerais, ligue para o SAC:
+0800 728 0728, todos os dias, 24 horas por dia. Se não ficar satisfeito com a solução apresentada, de posse do protocolo, contate a Ouvidoria:
+0800 570 0011, em dias úteis, das 9h às 18h. Deficiente auditivo/fala: 0800 722 1722, todos os dias, 24 horas por dia. Ou entre em contato agora
+mesmo através do Fale conosco, no site do Itaú.
+

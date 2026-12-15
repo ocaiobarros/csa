@@ -1,0 +1,4 @@
+# layout=bradesco_mobile_account_v1  rule=credit_debit_column  time_precision=date
+# column	amount	expected_direction
+credit	8484.00	income
+debit	4130.00	expense

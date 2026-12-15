@@ -1,0 +1,4 @@
+# layout=picpay_account_v1  rule=signed_amount  time_precision=minute
+# date	time	marker	amount	expected_direction
+2026-08-03	09:55	-	1196.31	expense
+2026-08-03	09:55	+	1197.00	income

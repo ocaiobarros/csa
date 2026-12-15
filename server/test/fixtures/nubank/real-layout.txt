@@ -1,0 +1,50 @@
+                                                                                                Fulano de Tal
+                                                                              CPF •••.111.222-•• Agência 0001 Conta
+                                                                                                            12345678-9
+
+
+
+
+01 DE AGOSTO DE 2026 a 14 DE AGOSTO DE 2026                                                           VALORES EM R$
+
+
+                                                                       Saldo inicial                             0,00
+
+                                                                       Rendimento líquido                       +0,00
+Saldo final do período
+                                                                       Total de entradas                      +300,00
+R$ 50,00
+                                                                       Total de saídas                        -250,00
+
+                                                                       Saldo final do período                    50,00
+
+
+Movimentações
+
+10 AGO 2026     Total de entradas                                                                             + 200,00
+
+                Transferência recebida pelo Pix    EMPRESA EXEMPLO LTDA - 11.111.111/0001-11                  120,00
+
+                                                   AGENCIA EXEMPLO Agência: 0001 Conta: 11111-1
+
+                Transferência recebida pelo Pix    OUTRA EMPRESA LTDA - 22.222.222/0001-22                     80,00
+
+                Total de saídas                                                                               - 100,00
+
+                Compra no débito                   MERCADO EXEMPLO CENTRO                                       60,00
+
+                Transferência enviada pelo Pix     Fulano de Tal - •••.111.222-•• - BANCO EXEMPLO              40,00
+
+
+11 AGO 2026     Total de entradas                                                                             + 100,00
+
+                Transferência Recebida             EMPRESA C LTDA - 33.333.333/0001-33                        100,00
+
+                Total de saídas                                                                               - 150,00
+
+                Transferência enviada pelo Pix     Beltrano de Souza - •••.333.444-•• - BANCO EXEMPLO         150,00
+
+
+O saldo líquido corresponde ao total de depósitos e rendimentos em conta, não considerando movimentações feitas após a data mencionada.
+Nu Financeira S.A. - Sociedade de Credito, Financiamento e                      Nu Pagamentos S.A. - Instituição de
+CNPJ: 30.680.829/0001-43                                                        CNPJ: 18.236.120/0001-58

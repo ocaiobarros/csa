@@ -1,0 +1,1220 @@
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 1/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+
+31/12/2025        COD. LANC. 0                                                                     0,00                   2.161,27
+
+
+                  TRANSF SALDO C/SAL P/CC
+02/01/2026                                                                  0205246            8.571,63                  10.732,90
+                  BCO:237 AGE:05246 CTA:0057047-8
+
+                  PIX QR CODE DINAMICO
+                                                                            1418457                           109,86     10.623,04
+                  DES: DIVINO PRATO RESTAURA 02/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2034202                            78,15     10.544,89
+                  DES: LOCA MANIA CONVENIENC 02/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2312581                            97,30     10.447,59
+                  DES: BURGER KING 01/01
+
+
+05/01/2026        RENTAB.INVEST FACILCRED*                                  1989147                0,09                  10.447,68
+
+
+                  PIX QR CODE ESTATICO
+                                                                            2040336                            13,99     10.433,69
+                  DES: MASSA FM TRES LAGOAS 05/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            2046105                            13,99     10.419,70
+                  DES: MASSA FM TRES LAGOAS 05/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            0005041                            25,90     10.393,80
+                  DES: ESAPIENS TECNOLOGIA S 04/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1353439                            53,80     10.340,00
+                  DES: LEVE E SAUDAVEL 05/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1500245                            32,90     10.307,10
+                  DES: SERTAO COMERCIAL DE E 05/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1505203                            64,38     10.242,72
+                  DES: IFOOD.COM AGENCIA DE 03/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1609004                           100,00     10.142,72
+                  DES: POSTO MORENINHA LOCAT 03/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1623253                           207,50      9.935,22
+                  DES: V R S MATERIAIS PARA 03/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2216398                              4,90     9.930,32
+                  DES: EBANX 03/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2339401                           116,93      9.813,39
+                  DES: FARMACIA PAGUE MENOS 05/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2346541                            54,00      9.759,39
+                  DES: MADERO INDUSTRIA E CO 05/01
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 2/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PIX RECEBIDO
+06/01/2026                                                                  1504189            8.484,00                  18.243,39
+                  REM: MADEPLANT CENTRO DE S 06/01
+
+
+                  RENTAB.INVEST FACILCRED*                                  1164548                0,03                  18.243,42
+
+
+
+                  RENTAB.INVEST FACILCRED*                                  1989147                0,15                  18.243,57
+
+
+                  PIX ENVIADO
+                                                                            1751528                          4.130,00    14.113,57
+                  DES: CAIO BARROS FIGUEIRED 06/01
+
+
+                  PIX ENVIADO
+                                                                            1800423                          3.000,00    11.113,57
+                  DES: CAIO BARROS FIGUEIRED 06/01
+
+
+                  PIX ENVIADO
+                                                                            1810322                          1.000,00    10.113,57
+                  DES: EDILEIA APARECIDA HEN 06/01
+
+
+                  PIX ENVIADO
+                                                                            1811033                           600,00      9.513,57
+                  DES: Ariane Paretzis Mouge 06/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1812507                           110,48      9.403,09
+                  DES: ENERGISA MS 06/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1817032                            41,11      9.361,98
+                  DES: TIM S A 06/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1820442                           282,16      9.079,82
+                  DES: Claro 06/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1822402                            93,04      8.986,78
+                  DES: CLIENT CO SERVICOS DE 06/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1836178                           198,50      8.788,28
+                  DES: PAGUEVELOZ 06/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1839280                           129,30      8.658,98
+                  DES: PAGUEVELOZ 06/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1813396                           391,51      8.267,47
+                  DES: Banco Digio S.A. 06/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1815281                           339,90      7.927,57
+                  DES: Banco Digio S.A. 06/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2020325                           126,19      7.801,38
+                  DES: IFOOD.COM AGENCIA DE 06/01
+
+
+07/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,01                   7.801,39
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 3/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PIX QR CODE ESTATICO
+07/01/2026                                                                  1516307                           600,00      7.201,39
+                  DES: OLIVEIRA SERVICOS 07/01
+
+                  PIX QR CODE DINAMICO
+                                                                            2010453                            90,00      7.111,39
+                  DES: PANDI BARBEARIA 07/01
+
+
+08/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,01                   7.111,40
+
+
+                  PIX ENVIADO
+                                                                            1753571                           303,93      6.807,47
+                  DES: CAIO BARROS FIGUEIRED 08/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2212308                           100,00      6.707,47
+                  DES: LOCA MANIA CONVENIENC 08/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2343269                            67,00      6.640,47
+                  DES: HOTMART 08/01
+
+
+09/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,02                   6.640,49
+
+
+                  PIX ENVIADO
+                                                                            1035398                            16,00      6.624,49
+                  DES: Danielle de Oliveira 09/01
+
+
+                  PIX ENVIADO
+                                                                            1040071                           100,00      6.524,49
+                  DES: Luis Felipe de Olivei 09/01
+
+
+                  PIX ENVIADO
+                                                                            2012424                           500,00      6.024,49
+                  DES: José André Monteiro d 09/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2030490                           114,47      5.910,02
+                  DES: FARMACIA PAGUE MENOS 09/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2238543                            77,98      5.832,04
+                  DES: RAIA DROGASIL SA 09/01
+
+
+12/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,16                   5.832,20
+
+
+                  GASTOS CARTAO DE CREDITO                                  3990012                          2.709,92     3.122,28
+
+
+                  PIX ENVIADO
+                                                                            1252030                            45,00      3.077,28
+                  DES: MARCIA DA SILVA BARBA 10/01
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1502192                           340,85      2.736,43
+                  DES: MARIA CECILIA DO NASC 10/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            0017268                           232,70      2.503,73
+                  DES: SDB COMERCIO DE ALIME 12/01
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 4/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PIX QR CODE DINAMICO
+12/01/2026                                                                  1256018                            20,16      2.483,57
+                  DES: UBER DO BRASIL TECNOL 10/01
+
+                  PIX QR CODE DINAMICO
+                                                                            1310403                              0,65     2.482,92
+                  DES: UBER DO BRASIL TECNOL 10/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2015594                            54,80      2.428,12
+                  DES: LOCA MANIA CONVENIENC 12/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2311573                            89,90      2.338,22
+                  DES: E-SAPIENS 12/01
+
+
+13/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,03                   2.338,25
+
+
+                  COMPRA CARTAO VISA
+                                                                            0830535                            49,00      2.289,25
+                  JeronimoCampo
+
+
+                  PIX ENVIADO
+                                                                            1413036                           150,00      2.139,25
+                  DES: KARLA CORREA TABOSA 13/01
+
+
+                  PIX ENVIADO
+                                                                            1640189                           250,00      1.889,25
+                  DES: MARCIO MARINHO DA SIL 13/01
+
+
+14/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,01                   1.889,26
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1813097                            37,98      1.851,28
+                  DES: FARMACIA PAGUE MENOS 14/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1845596                            68,50      1.782,78
+                  DES: BYTEDANCE BRASIL TECN 14/01
+
+
+15/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,03                   1.782,81
+
+
+                  PIX ENVIADO
+                                                                            1301509                            12,00      1.770,81
+                  DES: GIANE VIANA YARZON 15/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1005238                           100,00      1.670,81
+                  DES: BONATTO E CIA LTDA 15/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1419197                            67,80      1.603,01
+                  DES: LEVE E SAUDAVEL 15/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2242157                           114,06      1.488,95
+                  DES: OLD SHEEP STEAKBAR LT 15/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2344347                            30,40      1.458,55
+                  DES: BURGER KING 15/01
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 5/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PACOTE DE SERVICOS
+15/01/2026                                                                  0020126                            28,95      1.429,60
+                  PADRONIZADO PRIORITARIOS II
+
+                  PIX RECEBIDO
+19/01/2026                                                                  1921481             127,01                    1.556,61
+                  REM: Caio Barros Figueired 17/01
+
+
+20/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,03                   1.556,64
+
+
+                  PIX QR CODE DINAMICO
+                                                                            0034279                              9,90     1.546,74
+                  DES: BURGER KING 20/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2049210                            35,96      1.510,78
+                  DES: Zildeneia Viana 20/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2231588                           138,91      1.371,87
+                  DES: FARMACIA PAGUE MENOS 20/01
+
+
+21/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,08                   1.371,95
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1839054                           400,00       971,95
+                  DES: EMPORIO INFORMATICA 21/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1845480                            10,00       961,95
+                  DES: ESTACIONAMENTO CURITI 21/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2243200                            32,00       929,95
+                  DES: CAPPTA 21/01
+
+
+22/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,05                    930,00
+
+
+                  PIX QR CODE DINAMICO
+                                                                            0056595                           180,00       750,00
+                  DES: ESTRELAS RESERVAS E H 22/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2335092                            43,90       706,10
+                  DES: BURGER KING 22/01
+
+
+23/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,06                    706,16
+
+
+                  PIX ENVIADO
+                                                                            1529546                           250,00       456,16
+                  DES: Paulo Cezar Miranda d 23/01
+
+
+26/01/2026        RENTAB.INVEST FACILCRED*                                  7973376                0,08                    456,24
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1605598                              3,00      453,24
+                  DES: ZAPIZI 26/01
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 6/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PIX QR CODE DINAMICO
+26/01/2026                                                                  0032292                           119,00       334,24
+                  DES: Zildeneia Viana 24/01
+
+                  PIX QR CODE DINAMICO
+                                                                            0205595                            61,99       272,25
+                  DES: IFOOD.COM AGENCIA DE 24/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1823557                            43,00       229,25
+                  DES: ZITAO CHURRASCARIA 25/01
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1825139                            48,80       180,45
+                  DES: AMABEST MS LTDA 24/01
+
+
+                  PIX QR CODE ESTATICO
+27/01/2026                                                                  1009131                              3,00      177,45
+                  DES: ZAPIZI 27/01
+
+
+28/01/2026        BAIXA AUTOMAT POUPANCA*                                   0053185               40,00                    217,45
+
+
+                  RENTAB.INVEST FACILCRED*                                  0000002                0,03                    217,48
+
+
+                  PIX ENVIADO
+                                                                            1449044                           150,00        67,48
+                  DES: Maria Francisca Perei 28/01
+
+
+                  PIX ENVIADO
+                                                                            1450144                            67,48         0,00
+                  DES: EDSON ELVIO AGUERO FR 28/01
+
+
+02/02/2026        EMPRESTIMO PESSOAL                                        3615916             500,00                     500,00
+
+
+                  SAQUE CARTAO TRANSF PIX*                                  0524602             150,00                     650,00
+
+
+                  PIX ENVIADO
+                                                                            1259545                           500,00       150,00
+                  DES: CAIO BARROS FIGUEIRED 02/02
+
+
+                  PIX ENVIADO
+                                                                            1316523                           150,00         0,00
+                  DES: CAIO BARROS FIGUEIRED 31/01
+
+
+                  PIX RECEBIDO
+05/02/2026                                                                  1255165            8.009,00                   8.009,00
+                  REM: MADEPLANT CENTRO DE S 05/02
+
+                  PIX QR CODE DINAMICO
+                                                                            2330050                           108,88      7.900,12
+                  DES: IFOOD.COM AGENCIA DE 05/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2343261                            87,88      7.812,24
+                  DES: IFOOD.COM AGENCIA DE 05/02
+
+
+                  PAGTO ELETRON COBRANCA
+06/02/2026                                                                  0000034                           184,38      7.627,86
+                  SONAR INDIVIDUALIZACAO LTDA
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 7/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PIX ENVIADO
+06/02/2026                                                                  1015047                           150,00      7.477,86
+                  DES: MIRELLA JANAINA ROMER 06/02
+
+                  PIX QR CODE ESTATICO
+                                                                            2335244                            12,00      7.465,86
+                  DES: ISAMAR DE SOUZA COSTA 06/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1234063                            14,99      7.450,87
+                  DES: FARMACIA PAGUE MENOS 06/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1405129                            34,00      7.416,87
+                  DES: ESPACO FRANGO ASSADO 06/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2305062                           127,79      7.289,08
+                  DES: IFOOD.COM AGENCIA DE 06/02
+
+
+                  PIX RECEBIDO
+09/02/2026                                                                  0047429               40,00                   7.329,08
+                  REM: FURIOUS GRILL HAMBURG 07/02
+
+
+                  RENTAB.INVEST FACILCRED*                                  4510245                0,03                   7.329,11
+
+
+                  PAGTO ELETRON COBRANCA
+                                                                            0000035                          1.440,91     5.888,20
+                  BANCO TOYOTA DO BRASIL SA
+
+
+                  PIX ENVIADO
+                                                                            1423265                            30,00      5.858,20
+                  DES: CARLOS JARBAS ARCE VI 09/02
+
+
+                  PIX ENVIADO
+                                                                            1432299                            89,93      5.768,27
+                  DES: MARIA CECILIA DO NASC 07/02
+
+
+                  PIX ENVIADO
+                                                                            1655486                           180,00      5.588,27
+                  DES: Mayara Mariano Barret 08/02
+
+
+                  PIX ENVIADO
+                                                                            2256551                          1.197,77     4.390,50
+                  DES: CAIO BARROS FIGUEIRED 09/02
+
+
+                  DEVOLUCAO PIX
+                                                                            0101253                              4,10     4.386,40
+                  DES: FURIOUS GRILL HAMBURG 07/02
+
+
+                  PIX QR CODE ESTATICO
+                                                                            2251039                           104,39      4.282,01
+                  DES: ENERGISA MS 09/02
+
+
+                  PIX QR CODE ESTATICO
+                                                                            2251460                            34,99      4.247,02
+                  DES: TIM S A 09/02
+
+
+                  PIX QR CODE ESTATICO
+                                                                            2253083                           286,50      3.960,52
+                  DES: Claro 09/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            0125180                           180,00      3.780,52
+                  DES: ESTRELAS RESERVAS E H 08/02
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 8/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PIX QR CODE DINAMICO
+09/02/2026                                                                  2002427                            90,03      3.690,49
+                  DES: SDB COMERCIO DE ALIME 07/02
+
+                  PIX QR CODE DINAMICO
+                                                                            2148315                            64,80      3.625,69
+                  DES: LOCA MANIA CONVENIENC 09/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2208358                            25,00      3.600,69
+                  DES: ARCOS DOURADOS COMERC 09/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2320087                           427,17      3.173,52
+                  DES: ENERGISA MS 09/02
+
+
+                  DEVOLUCAO PIX
+10/02/2026                                                                  1918108               34,12                   3.207,64
+                  REM: UBER DO BRASIL TECNOL 10/02
+
+
+                  RENTAB.INVEST FACILCRED*                                  4510245                0,04                   3.207,68
+
+
+
+                  GASTOS CARTAO DE CREDITO                                  3990041                          3.055,43      152,25
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1909287                            39,37       112,88
+                  DES: UBER DO BRASIL TECNOL 10/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1922055                            27,95        84,93
+                  DES: UBER DO BRASIL TECNOL 10/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2112231                            84,93         0,00
+                  DES: JOAO VITOR VIANA GUIM 10/02
+
+
+12/02/2026        SAQUE CARTAO TRANSF PIX*                                  0524612             250,00                     250,00
+
+
+                  PIX ENVIADO
+                                                                            2031314                           250,00         0,00
+                  DES: CAIO BARROS FIGUEIRED 12/02
+
+
+                  PIX RECEBIDO
+18/02/2026                                                                  1915489             777,12                     777,12
+                  REM: CAIO BARROS FIGUEIRED 17/02
+
+                  PIX ENVIADO
+                                                                            1917363                           341,61       435,51
+                  DES: CAIO BARROS FIGUEIRED 17/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1926066                           406,56        28,95
+                  DES: RECEBTO PAGTO ANTEC G 17/02
+
+
+                  PACOTE DE SERVICOS
+                                                                            0020226                            28,95         0,00
+                  PADRONIZADO PRIORITARIOS II
+
+
+                  TED-TRANSF ELET DISPON
+25/02/2026                                                                  2237360            6.432,13                   6.432,13
+                  REMET.BASE DE ADMINISTRAC
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 9/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)    Saldo (R$)
+
+
+                  PIX RECEBIDO
+25/02/2026                                                                  1813348             150,00                    6.582,13
+                  REM: EDSON ELVIO AGUERO FR 25/02
+
+                  PARCELA CREDITO PESSOAL
+                                                                            3460056                           288,90      6.293,23
+                  CONTR 553615916 PARC 001/002
+
+
+                  PIX RECEBIDO
+27/02/2026                                                                  1017581            1.211,93                   7.505,16
+                  REM: CAIO BARROS FIGUEIRED 27/02
+
+
+                  RENTAB.INVEST FACILCRED*                                  2418053                0,01                   7.505,17
+
+
+                  PAGTO ELETRON COBRANCA
+                                                                            0000036                          1.634,04     5.871,13
+                  GCI CAIXA - HABITACAO
+
+
+                  PIX ENVIADO
+                                                                            1012456                           450,00      5.421,13
+                  DES: Caio Barros Figueired 27/02
+
+
+                  PIX ENVIADO
+                                                                            1013413                           800,00      4.621,13
+                  DES: CAIO BARROS FIGUEIRED 27/02
+
+
+02/03/2026        RENTAB.INVEST FACILCRED*                                  2418053                0,03                   4.621,16
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1453577                           127,59      4.493,57
+                  DES: CLOUD PAYMENTS IP 01/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1144337                           681,00      3.812,57
+                  DES: BRAZA BANK S.A. BANCO 01/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1240402                           205,00      3.607,57
+                  DES: Celso Lam 01/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1244466                           200,00      3.407,57
+                  DES: Celso Lam 01/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1319231                            34,00      3.373,57
+                  DES: Mercedes Da Conceicao 28/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1446386                           251,82      3.121,75
+                  DES: GLOBALPOWER PAGAMENTO 01/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1614384                           141,00      2.980,75
+                  DES: BARBEARIA 011 28/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1628166                            96,25      2.884,50
+                  DES: GLOBALPOWER PAGAMENTO 01/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1630284                           200,00      2.684,50
+                  DES: Parks Entretenimento 28/02
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 10/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)     Saldo (R$)
+
+
+                  PIX QR CODE DINAMICO
+02/03/2026                                                                  1642519                           196,65       2.487,85
+                  DES: GLOBALPOWER PAGAMENTO 01/03
+
+                  PIX QR CODE DINAMICO
+                                                                            1818377                            50,90       2.436,95
+                  DES: ZAMP S.A. 28/02
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2319453                            15,00       2.421,95
+                  DES: MS CAP INTERMEDIACAO 28/02
+
+
+03/03/2026        RENTAB.INVEST FACILCRED*                                  2418053                0,02                    2.421,97
+
+
+                  PIX ENVIADO
+                                                                            0909115                           728,00       1.693,97
+                  DES: CAIO BARROS FIGUEIRED 03/03
+
+
+                  PIX ENVIADO
+                                                                            0911160                              2,00      1.691,97
+                  DES: CAIO BARROS FIGUEIRED 03/03
+
+
+                  PIX ENVIADO
+                                                                            1753535                           150,00       1.541,97
+                  DES: EDSON ELVIO AGUERO FR 03/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            0826088                              7,75      1.534,22
+                  DES: VENEZA PAES E DOCES M 03/03
+
+
+                  PIX ENVIADO
+04/03/2026                                                                  1414390                            50,00       1.484,22
+                  DES: ITALO DOS SANTOS BARR 04/03
+
+                  PIX QR CODE DINAMICO
+05/03/2026                                                                  2129398                            80,00       1.404,22
+                  DES: LOCA MANIA CONVENIENC 05/03
+
+                  PIX RECEBIDO
+06/03/2026                                                                  1554391            2.545,21                    3.949,43
+                  REM: MADEPLANT CENTRO DE S 06/03
+
+                  PIX RECEBIDO
+                                                                            1632164             149,99                     4.099,42
+                  REM: JUAN SIQUEIRA ARAUJO 06/03
+
+
+                  PIX RECEBIDO
+                                                                            1634455                0,01                    4.099,43
+                  REM: JUAN SIQUEIRA ARAUJO 06/03
+
+
+                  PIX RECEBIDO
+09/03/2026                                                                  1439538             572,92                     4.672,35
+                  REM: MADEPLANT CENTRO DE S 09/03
+
+                  PIX RECEBIDO
+                                                                            2249111            5.142,00                    9.814,35
+                  REM: CAIO BARROS FIGUEIRED 09/03
+
+
+                  PIX ENVIADO
+                                                                            1331424                          3.294,67      6.519,68
+                  DES: CAIO BARROS FIGUEIRED 09/03
+
+
+                  PIX ENVIADO
+                                                                            1409566                           170,00       6.349,68
+                  DES: EDILEIA APARECIDA HEN 08/03
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 11/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)     Saldo (R$)
+
+
+                  PIX QR CODE DINAMICO
+09/03/2026                                                                  0016351                            18,00       6.331,68
+                  DES: Danielli Ribeiro Cabr 07/03
+
+                  PIX QR CODE DINAMICO
+                                                                            1454469                           111,03       6.220,65
+                  DES: SUPERMERCADO PIRES 08/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2116236                           110,00       6.110,65
+                  DES: EDSON SIMPLICIO 07/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2331538                           365,85       5.744,80
+                  DES: Banco Digio S.A. 07/03
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2343588                            93,99       5.650,81
+                  DES: IFOOD.COM AGENCIA DE 07/03
+
+
+10/03/2026        BAIXA AUTOMAT POUPANCA*                                   0053185               64,00                    5.714,81
+
+
+                  RENTAB.INVEST FACILCRED*                                  0000003                0,15                    5.714,96
+
+
+
+                  GASTOS CARTAO DE CREDITO                                  3990069                          5.713,41         1,55
+
+
+                  PACOTE DE SERVICOS
+13/03/2026                                                                  0020326                              1,55         0,00
+                  VR.PARCIAL PADRONIZADO PRIOR
+
+                  PIX RECEBIDO
+18/03/2026                                                                  1308057            1.300,00                    1.300,00
+                  REM: MADEPLANT CENTRO DE S 18/03
+
+                  PIX ENVIADO
+                                                                            1803411                          1.272,60        27,40
+                  DES: CAIO BARROS FIGUEIRED 18/03
+
+
+                  PACOTE DE SERVICOS
+                                                                            0020326                            27,40          0,00
+                  PADRONIZADO PRIORITARIOS II
+
+
+                  TRANSF SALDO C/SAL P/CC
+01/04/2026                                                                  0105246             926,95                      926,95
+                  BCO:237 AGE:05246 CTA:0057047-8
+
+                  PIX RECEBIDO
+                                                                            1649126               50,00                     976,95
+                  REM: BRUNA M ANTUNES GUERR 01/04
+
+
+                  MORA CREDITO PESSOAL
+                                                                            3460091                           303,39        673,56
+                  LIQUID. CONTRATO 553615916
+
+
+                  PIX RECEBIDO
+06/04/2026                                                                  1201413             235,40                      908,96
+                  REM: CAIO BARROS FIGUEIRED 05/04
+
+
+                  RENTAB.INVEST FACILCRED*                                  2237288                0,01                     908,97
+                                              Bradesco Celular
+                                              Data: 09/08/2026 - 18h01
+                                              Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 12/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)     Saldo (R$)
+
+
+                  PIX ENVIADO
+06/04/2026                                                                  1714437                           506,75        402,22
+                  DES: CAIO BARROS FIGUEIRED 05/04
+
+                  PIX QR CODE ESTATICO
+                                                                            1018206                            20,00        382,22
+                  DES: PAROQUIA DE NOSSA SEN 05/04
+
+
+                  PIX QR CODE ESTATICO
+                                                                            1206324                              7,00       375,22
+                  DES: LUIZ HENRIQUE MESSIAS 05/04
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1147291                           220,48        154,74
+                  DES: CASA DE CARNE VIEIRA 05/04
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1148187                            42,00        112,74
+                  DES: CASA DE CARNE VIEIRA 05/04
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1220135                            97,74         15,00
+                  DES: SUPERMERCADO DUARTE 05/04
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2244259                            15,00           0,00
+                  DES: MS CAP INTERMEDIACAO 04/04
+
+
+                  PIX RECEBIDO
+07/04/2026                                                                  1717120            4.930,00                    4.930,00
+                  REM: CAIO BARROS FIGUEIRED 07/04
+
+                  PIX QR CODE DINAMICO
+                                                                            1717458                          4.930,00          0,00
+                  DES: RECEBTO PAGTO ANTEC G 07/04
+
+
+30/04/2026        EMPRESTIMO PESSOAL                                        2815550             600,00                      600,00
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2225209                           144,79        455,21
+                  DES: IFOOD COM AGENCIA DE 30/04
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2236402                            94,71        360,50
+                  DES: BARATAO COMBUSTIVEIS 30/04
+
+
+                  PACOTE DE SERVICOS
+                                                                            0010426                            32,40        328,10
+                  PADRONIZADO PRIORITARIOS II
+
+
+                  PIX ENVIADO
+04/05/2026                                                                  2353386                            86,86        241,24
+                  DES: Caio Barros Figueired 01/05
+
+                  PIX QR CODE ESTATICO
+                                                                            1500425                           163,00         78,24
+                  DES: la in casa restaurant 01/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1516186                            78,24           0,00
+                  DES: SDB COMERCIO DE ALIME 01/05
+
+
+13/05/2026        EMPRESTIMO PESSOAL                                        3966592          15.000,00                    15.000,00
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 13/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)     Saldo (R$)
+
+
+                  DEVOLUCAO PIX
+13/05/2026                                                                  2352031             119,00                    15.119,00
+                  REM: LOCA MANIA CONVENIENC 13/05
+
+
+                  GASTOS CARTAO DE CREDITO                                  3990133                          1.099,20     14.019,80
+
+
+                  PIX ENVIADO
+                                                                            1744457                          1.660,00     12.359,80
+                  DES: CAIO BARROS FIGUEIRED 13/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2151419                           119,00      12.240,80
+                  DES: LOCA MANIA CONVENIENC 13/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2158188                              3,00     12.237,80
+                  DES: LOCA MANIA CONVENIENC 13/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2218532                           143,32      12.094,48
+                  DES: FARMACIA PAGUE MENOS 13/05
+
+
+                  PIX ENVIADO
+14/05/2026                                                                  1741306                           119,00      11.975,48
+                  DES: LOCA MANIA CONVENIENC 14/05
+
+                  PIX ENVIADO
+                                                                            2113434                           125,00      11.850,48
+                  DES: JAINE KAIENE DE ALCAN 14/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2020084                            80,00      11.770,48
+                  DES: PERALTA & CIA LTDA 14/05
+
+
+                  PIX QR CODE DINAMICO
+15/05/2026                                                                  1315018                            12,00      11.758,48
+                  DES: REDE AUTOESTACIONAMEN 15/05
+
+                  PIX QR CODE DINAMICO
+                                                                            1347575                           108,00      11.650,48
+                  DES: GAUCHO GASTAO IN KILO 15/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2027211                            32,00      11.618,48
+                  DES: PADARIA DICO LTDA 15/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2321204                            14,00      11.604,48
+                  DES: REDE AUTOESTACIONAMEN 15/05
+
+
+                  PACOTE DE SERVICOS
+                                                                            0040526                            32,40      11.572,08
+                  PADRONIZADO PRIORITARIOS II
+
+
+                  PIX RECEBIDO
+18/05/2026                                                                  2231205             150,00                    11.722,08
+                  REM: MARIA JESUITA T BARRO 17/05
+
+
+                  RENTAB.INVEST FACILCRED*                                  9125817                0,06                   11.722,14
+
+
+                  PIX ENVIADO
+                                                                            1157253                           200,00      11.522,14
+                  DES: 50.535.222 IRENE DE F 16/05
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Movimentação entre: 01/01/2026 e 30/06/2026                                Folha: 14/15
+
+
+Data               Histórico                                                 Docto.        Crédito (R$)   Débito (R$)     Saldo (R$)
+
+
+                  PIX ENVIADO
+18/05/2026                                                                  1448166                        11.137,42        384,72
+                  DES: CAIO BARROS FIGUEIRED 18/05
+
+                  PIX QR CODE ESTATICO
+                                                                            2228240                           212,35        172,37
+                  DES: GUARIROBA 17/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            0935117                            14,00        158,37
+                  DES: REDE AUTOESTACIONAMEN 16/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            1021397                            49,00        109,37
+                  DES: SPRING DONUTS 16/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2207505                            82,39         26,98
+                  DES: IFOOD.COM AGENCIA DE 16/05
+
+
+                  PIX QR CODE DINAMICO
+                                                                            2246178                            26,98          0,00
+                  DES: BUY AT HOME COMERCIO 16/05
+
+
+Total                                                                                        66.563,64     68.724,91          0,00
+                                             Bradesco Celular
+                                             Data: 09/08/2026 - 18h01
+                                             Nome: CAIO BARROS FIGUEIREDO
+
+
+Extrato de: Agência: 5246 | Conta: 53185-5 | Últimos Lancamentos                                               Folha: 15/15
+
+
+Data               Histórico                                            Docto.    Crédito (R$)   Débito (R$)     Saldo (R$)
+
+
+
+18/05/2026        COD. LANC. 0                                                                                        0,00
+
+
+10/08/2026        MORA CARTAO DE CREDITO                                3990219                     7.761,77      7.761,77
+
+
+                  MORA CREDITO PESSOAL                                  3460219                      270,04       8.031,81
+
+
+
+                  MORA CREDITO PESSOAL                                  3460219                      307,29       8.339,10
+
+
+
+                  MORA CREDITO PESSOAL                                  3460219                      351,11       8.690,21
+
+
+
+                  MORA CREDITO PESSOAL                                  3460219                     2.147,40     10.837,61
+
+
+
+                  MORA CREDITO PESSOAL                                  3460219                     2.412,11     13.249,72
+
+
+                  PACOTE DE SERVICOS
+                                                                        0010626                       32,40      13.282,12
+                  PACOTE SERVICO PADRO
+
+
+                  PACOTE DE SERVICOS
+                                                                        0010726                       32,40      13.314,52
+                  PACOTE SERVICO PADRO
+
+
+Total                                                                                             13.314,52      13.314,52
+

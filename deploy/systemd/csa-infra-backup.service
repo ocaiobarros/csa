@@ -1,0 +1,9 @@
+[Unit]
+Description=CSA-Infra+ Money · backup (banco + documentos + código + env + WhatsApp)
+After=csa-infra-api.service postgresql.service
+
+[Service]
+Type=oneshot
+# Root: precisa ler o repositório git, o env de segredos e escrever em /var/backups.
+EnvironmentFile=/etc/csa-infra/server.env
+ExecStart=/opt/csa-infra/deploy/backup.sh

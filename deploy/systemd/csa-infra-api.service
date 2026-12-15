@@ -1,0 +1,29 @@
+[Unit]
+Description=CSA-Infra+ API
+Documentation=https://github.com/ocaiobarros/csa
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=csa-infra
+Group=csa-infra
+WorkingDirectory=/opt/csa-infra/server
+EnvironmentFile=/etc/csa-infra/server.env
+ExecStart=/usr/bin/node /opt/csa-infra/server/dist/index.js
+Restart=on-failure
+RestartSec=3
+
+# Endurecimento (roda sem root, sem escrever fora do necessário)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/csa-infra
+
+[Install]
+WantedBy=multi-user.target

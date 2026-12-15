@@ -1,0 +1,10 @@
+[Unit]
+Description=CSA-Infra+ Money · watchdog do WhatsApp (a cada 10 min)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

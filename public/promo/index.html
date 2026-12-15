@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSA-Infra+ Money — Kit de divulgação R$ 9,99</title>
+<meta name="robots" content="noindex" />
+<style>
+  :root{--bg:#0c1512;--fg:#e8f0ea;--muted:#9fb3a8;--chrome:#12201a;--hair:rgba(255,255,255,.12);--green:#4FAE3A;--orange:#FF8A00}
+  @media(prefers-color-scheme:light){:root{--bg:#f3efe6;--fg:#1b2a22;--muted:#5c6b62;--chrome:#fff;--hair:rgba(20,50,35,.14)}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px)}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:clamp(20px,2.6vw,26px)}
+  .brand .t{color:var(--green)} .brand .m{color:var(--orange)}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-top:2px}
+  h1{font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,4.6vw,40px);line-height:1.06;margin:.4em 0 .2em}
+  .lede{color:var(--muted);max-width:60ch}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+  .zip{font:inherit;font-weight:800;font-size:16px;text-decoration:none;background:var(--green);color:#fff;padding:14px 24px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;box-shadow:0 10px 24px -10px rgba(79,174,58,.7)}
+  .zip:hover{filter:brightness(1.05)}
+  .seg{display:inline-flex;background:var(--chrome);border:1px solid var(--hair);border-radius:999px;padding:4px}
+  .seg button{font:inherit;font-weight:800;font-size:14px;border:0;background:transparent;color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--green);color:#fff}
+  .hint{margin-top:12px;font-size:13.5px;color:var(--muted)}
+  .grid{margin-top:24px;display:grid;gap:clamp(16px,2.4vw,26px)}
+  .grid.feed{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .grid.story{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  figure{margin:0}
+  .card{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 12px 34px -14px rgba(0,0,0,.4);background:#012d35;display:block}
+  .card img{display:block;width:100%;height:auto}
+  .card .zoom{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;backdrop-filter:blur(3px)}
+  .cap{margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  .cap span{font-size:12.5px;color:var(--muted)} .cap b{color:var(--fg)}
+  .dl{font:inherit;font-weight:800;font-size:12.5px;text-decoration:none;border:1px solid var(--hair);background:var(--chrome);color:var(--fg);padding:8px 14px;border-radius:999px;white-space:nowrap}
+  .dl:hover{background:var(--green);color:#fff;border-color:transparent}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="t">CSA-INFRA+</span> <span class="m">MONEY</span></div>
+  <div class="eyebrow">Kit de divulgação</div>
+  <h1>Caiu o preço: <span style="color:var(--green)">R$ 9,99</span>/mês</h1>
+  <p class="lede">10 artes prontas — de R$ 29,90 por a partir de R$ 9,99/mês, sem fidelidade.</p>
+
+  <div class="bar">
+    <a class="zip" href="csa-infra-artes.zip" download>⬇ Baixar todas as artes (ZIP)</a>
+    <div class="seg" role="group" aria-label="Formato">
+      <button id="f-feed" aria-pressed="true" type="button">◻︎ Feed 1:1</button>
+      <button id="f-story" aria-pressed="false" type="button">▯ Story 9:16</button>
+    </div>
+  </div>
+  <p class="hint">👉 Clique na arte para <b>abrir grande</b>. Use <b>Baixar</b> (ou o ZIP acima) para salvar no computador.</p>
+
+  <div class="grid feed" id="grid"></div>
+
+  <footer>CSA-Infra+ Money — seu assistente pessoal no WhatsApp · Desenvolvido por CB67 Labs</footer>
+</div>
+
+<script>
+  const NAMES=["Clássico dourado","Oferta laranja","Selo -67%","WhatsApp","Minimal creme","Turquesa oferta","Moedas douradas","Etiqueta pendurada","Anéis tech","Mascote + balão"];
+  const grid=document.getElementById("grid");
+  let fmt="feed";
+  function build(){
+    grid.className="grid "+fmt; grid.innerHTML="";
+    for(let i=0;i<10;i++){
+      const n=String(i+1).padStart(2,"0");
+      const file=fmt+"-"+n+".png", dl="csa-infra-"+fmt+"-"+n+".png";
+      const fig=document.createElement("figure");
+      fig.innerHTML=
+        '<a class="card" href="'+file+'" target="_blank" rel="noopener" title="Abrir grande">'+
+          '<img src="'+file+'" alt="Arte '+n+'" loading="lazy"><span class="zoom">🔍 abrir grande</span></a>'+
+        '<div class="cap"><span><b>'+n+'</b> '+NAMES[i]+'</span>'+
+          '<a class="dl" href="'+file+'" download="'+dl+'">⬇ Baixar</a></div>';
+      grid.appendChild(fig);
+    }
+  }
+  const fF=document.getElementById("f-feed"),fS=document.getElementById("f-story");
+  fF.onclick=()=>{fmt="feed";fF.setAttribute("aria-pressed","true");fS.setAttribute("aria-pressed","false");build();};
+  fS.onclick=()=>{fmt="story";fS.setAttribute("aria-pressed","true");fF.setAttribute("aria-pressed","false");build();};
+  build();
+</script>
+</body>
+</html>

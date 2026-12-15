@@ -1,0 +1,53 @@
+# CI do CSA-Infra+ Money (TM-020) — gate de qualidade em PR/push.
+# Falha de lint/typecheck/build/teste/migração BLOQUEIA o merge.
+name: CI
+
+on:
+  push:
+    branches: [main, "stabilization/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm" }
+      - run: npm ci
+      - run: npx tsc --noEmit -p tsconfig.app.json
+      - run: npm run lint
+      - run: npm run build
+
+  server:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: csa_infra
+          POSTGRES_PASSWORD: csa_infra
+          POSTGRES_DB: csa_infra_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U csa_infra"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://csa_infra:csa_infra@localhost:5432/csa_infra_ci
+      JWT_SECRET: ci_dummy_secret
+      CRON_SECRET: ci_dummy_cron
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Migrations (aplica 001..N do zero)
+        run: npx tsx src/migrate.ts
+      - name: Regressões (parsers, direção, dinheiro, assinatura, idempotência)
+        run: npm test

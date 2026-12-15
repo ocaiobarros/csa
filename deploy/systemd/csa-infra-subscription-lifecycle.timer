@@ -1,0 +1,9 @@
+[Unit]
+Description=CSA-Infra+ Money · ciclo de vida da assinatura (09:00 America/Campo_Grande)
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 America/Campo_Grande
+Persistent=true
+
+[Install]
+WantedBy=timers.target

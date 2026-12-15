@@ -1,0 +1,5 @@
+# layout=itau_account_statement_v1  rule=signed_amount  time_precision=date
+# marker	amount	expected_direction
+-	55.70	expense
++	1320.60	income
++	37441.13	income

@@ -1,0 +1,49 @@
+ Extrato de Conta Corrente
+ Cliente CLIENTE TESTE EXEMPLO
+Período: 01 a 31/07/2026               Agência: 1234-5   Conta: 6789-0
+
+  Lançamentos
+  Dia           Lote       Documento            Histórico                                      Valor
+  30/06/2026                                    Saldo Anterior                            1.000,00 (+)
+                                                Recebimento de Proventos
+  01/07/2026    14134      206363               11.222.333/0001-44 EMPRESA EXEMPLO        3.000,00 (+)
+                                                LTDA
+                                                Compra com Cartão
+  01/07/2026    99008      132341               01/07 08:59 POSTO EXEMPLO                    100,00 (-)
+
+                                                Compra com Cartão
+  01/07/2026    99008      160423                                                            50,00 (-)
+                                                01/07 16:47 MERCADO EXEMPLO
+                                                Pix - Enviado
+  01/07/2026    13105      70301                01/07 09:22 FULANO DE TAL                     200,00 (-)
+                                                Saldo do dia                             3.650,00 (+)
+                                                Pix - Recebido
+  02/07/2026    14397      42002254341072       30/06 20:02 BELTRANO EXEMPLO                  500,00 (+)
+                                                Tarifa Pacote de Serviços
+  02/07/2026    13113      831871102190602                                                    18,40 (-)
+                                                Cobrança referente 02/07/2026
+                                                Pix - Enviado
+  02/07/2026    13105      70601                                                             200,00 (-)
+                                                02/07 11:52 SICRANO EXEMPLO SANTOS
+                                                Pix - Enviado
+  02/07/2026    13105      70602                02/07 11:52 SICRANO EXEMPLO SANTOS            200,00 (-)
+                                                Saldo do dia                             3.731,60 (+)
+                                                Pagto cartão crédito
+  03/07/2026    13158      121768507                                                       1.500,00 (-)
+                                                PLATINUM VISA EXEMPLO
+                                                Pagamento de conta
+  03/07/2026    13105      71501               03/07 10:00 AGUAS EXEMPLO SA                   31,60 (-)
+                                                Saldo do dia                             2.200,00 (+)
+  31/07/2026                                    SALDO                                    2.200,00 (+)
+
+  Informações Adicionais
+ Extrato de Conta Corrente
+ Cliente CLIENTE TESTE EXEMPLO
+Período: 01 a 31/07/2026                      Agência: 1234-5     Conta: 6789-0
+
+  Informações Adicionais
+   - Limite Classic                                                                           500,00
+ Taxa Limite Especial da Conta ao Mês                                                          7,98%
+ Tributos (IOF) Diário                                                                         8,20%
+ Custo Efetivo Total ao Mês                                                                    8,61%
+ Total Aplicações Financeiras                                                                    0,00

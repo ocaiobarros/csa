@@ -1,0 +1,9 @@
+[Unit]
+Description=CSA-Infra+ Money · bom dia (06:00 America/Campo_Grande)
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 America/Campo_Grande
+Persistent=true
+
+[Install]
+WantedBy=timers.target

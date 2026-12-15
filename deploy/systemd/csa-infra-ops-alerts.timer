@@ -1,0 +1,11 @@
+[Unit]
+Description=CSA-Infra+ Money · agenda dos alertas operacionais (a cada 5min)
+
+[Timer]
+OnBootSec=120
+OnUnitActiveSec=300
+AccuracySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

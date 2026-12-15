@@ -1,0 +1,11 @@
+[Unit]
+Description=CSA-Infra+ Money · worker import-queue HEAVY (imagem/Vision)
+After=csa-infra-api.service
+Requires=csa-infra-api.service
+
+[Service]
+Type=oneshot
+User=csa-infra
+Group=csa-infra
+EnvironmentFile=/etc/csa-infra/server.env
+ExecStart=/opt/csa-infra/deploy/cron.sh 'process-import-queue?class=heavy'

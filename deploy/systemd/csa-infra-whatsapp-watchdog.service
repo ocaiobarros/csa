@@ -1,0 +1,11 @@
+[Unit]
+Description=CSA-Infra+ Money · watchdog da conexão do WhatsApp
+After=csa-infra-api.service
+Requires=csa-infra-api.service
+
+[Service]
+Type=oneshot
+User=csa-infra
+Group=csa-infra
+EnvironmentFile=/etc/csa-infra/server.env
+ExecStart=/opt/csa-infra/deploy/cron.sh whatsapp-watchdog

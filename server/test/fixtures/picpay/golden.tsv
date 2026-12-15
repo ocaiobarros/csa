@@ -1,0 +1,35 @@
+date	time	type	amount	balance_affecting	description
+2026-06-22	14:50	expense	17587.47	true	Pix enviado Caio Barros Figueiredo Com saldo
+2026-06-21	03:18	expense	24.10	true	Pagamento de fatura PicPay Card Com saldo
+2026-06-20	21:53	expense	21.99	true	Pix enviado Com saldo
+2026-06-20	21:52	expense	49.90	true	Pix enviado Com saldo
+2026-06-19	20:16	expense	176.09	true	Pix enviado RESTAURANTES ONLINE Com saldo
+2026-06-19	13:01	expense	20.77	true	Pix enviado Com saldo
+2026-06-18	18:17	expense	1000.00	true	Pix enviado Com saldo
+2026-06-18	09:17	expense	150.00	true	Pix enviado Com saldo
+2026-06-16	18:23	income	18989.47	true	Empréstimo contratado Crédito do Trabalhador
+2026-06-06	16:13	expense	859.15	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-06-06	16:12	income	900.00	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-05-18	14:47	expense	323.01	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-05-13	15:07	income	318.72	true	Pix recebido
+2026-05-08	16:13	expense	880.71	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-05-08	16:12	income	885.00	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-05-04	11:06	expense	20.12	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-05-04	11:04	income	20.12	true	Dinheiro resgatado Do cofrinho Cashback
+2026-05-03	15:50	expense	180.00	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-05-03	15:49	income	180.00	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-05-01	23:54	expense	86.86	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-05-01	23:53	income	86.86	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-04-22	11:12	expense	112.12	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-04-22	11:12	income	112.12	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-04-11	17:36	expense	1212.66	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-04-11	17:36	income	1165.30	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-04-10	14:17	expense	4573.61	false	Pix enviado Com cartão
+2026-03-27	09:08	income	0.38	true	Rendimento recebido Rendimento de conta
+2026-03-16	16:24	expense	51.00	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-03-16	16:24	income	50.00	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-03-16	16:21	expense	4212.11	false	Pix enviado Com cartão
+2026-03-03	21:43	expense	402.02	true	Pagamento realizado Fatura PicPay Card Com saldo
+2026-02-27	10:12	income	450.00	true	Pix recebido CAIO BARROS FIGUEIREDO
+2026-01-17	19:21	expense	127.01	true	Pix enviado Caio Barros Figueiredo Com saldo
+2026-01-17	19:20	income	127.01	true	Dinheiro resgatado

@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   CSA-Infra+ Money — Identidade visual (Brand v2)
+   Paleta oficial (JSON da marca):
+     Verde folha      #4FAE3A  → marca / dominante
+     Laranja vibrante #FF8A00  → ação / CTA / conversão
+     Turquesa         #10B9C6  → frescor / acento secundário
+     Azul-petróleo    #006A7C  → profundidade / sidebar / tinta
+     Amarelo-dourado  #FFC928  → dinheiro / destaques financeiros
+     Marrom capivara  #B96C32  → toque regional (mascote)
+   Todos os pares texto/fundo foram checados para contraste AA.
+   ============================================================================ */
+
+@layer base {
+  :root {
+    /* Papel quente e claro (protagonista); superfícies brancas nítidas sobre ele. */
+    --background: 40 34% 97%;
+    --foreground: 200 28% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 28% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 28% 15%;
+
+    /* Verde folha (dominante). Aprofundado p/ passar AA com texto branco (~5:1)
+       e como text-primary sobre branco (~5.5:1). */
+    --primary: 123 46% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Laranja (CTA/conversão) com TINTA ESCURA por cima (~7:1): branco sobre
+       laranja não passa AA, então o texto do CTA é escuro. */
+    --secondary: 32 100% 50%;
+    --secondary-foreground: 195 60% 11%;
+
+    --muted: 40 24% 95%;
+    --muted-foreground: 200 12% 44%;
+
+    /* Dourado (dinheiro/destaque). Sempre com texto escuro. */
+    --accent: 45 100% 58%;
+    --accent-foreground: 40 65% 12%;
+
+    --destructive: 4 74% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Bordas finas e suaves (hairline) — menos peso, mais respiro. */
+    --border: 38 22% 90%;
+    --input: 38 22% 88%;
+    --ring: 123 46% 33%;
+
+    --radius: 0.75rem;
+
+    /* Elevação DISCRETA: sombras com tinta petróleo, muito suaves — profundidade
+       real (página → superfície → drawer) sem peso de admin. */
+    --shadow-color: 200 30% 20%;
+    --shadow-xs: 0 1px 2px 0 hsl(var(--shadow-color) / 0.04);
+    --shadow-sm: 0 1px 2px -1px hsl(var(--shadow-color) / 0.06), 0 1px 2px 0 hsl(var(--shadow-color) / 0.04);
+    --shadow-md: 0 2px 6px -2px hsl(var(--shadow-color) / 0.07), 0 4px 12px -4px hsl(var(--shadow-color) / 0.06);
+    --shadow-lg: 0 6px 16px -6px hsl(var(--shadow-color) / 0.09), 0 16px 32px -12px hsl(var(--shadow-color) / 0.10);
+    --shadow-xl: 0 12px 24px -8px hsl(var(--shadow-color) / 0.12), 0 28px 56px -16px hsl(var(--shadow-color) / 0.16);
+
+    /* Motion tokens */
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 150ms;
+    --dur-base: 220ms;
+
+    /* Sidebar CLARA (não domina a tela): painel quase-branco quente, texto tinta,
+       item ativo com verde da marca. Leve, arejada, premium — não admin escuro. */
+    --sidebar-background: 40 30% 98.5%;
+    --sidebar-foreground: 200 16% 34%;
+    --sidebar-primary: 123 46% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 123 34% 93%;
+    --sidebar-accent-foreground: 123 48% 26%;
+    --sidebar-border: 38 22% 91%;
+    --sidebar-ring: 123 46% 33%;
+
+    /* Semânticos de finanças */
+    --success: 142 60% 33%;
+    --success-foreground: 0 0% 100%;
+    --gold: 45 100% 58%;
+    --gold-foreground: 40 65% 12%;
+    /* Acento turquesa e aviso âmbar — consumidos por gráficos (use-chart-colors).
+       Antes referenciados sem existir → recharts caía em cinza neutro. */
+    --turquoise: 184 78% 42%;
+    --warning: 38 92% 50%;
+
+    /* Cores de MARCA vibrantes — logo, gradientes, ornamentos (não passam por
+       regra de contraste de texto pequeno). */
+    --brand-green: 109 50% 45%;     /* #4FAE3A */
+    --brand-orange: 32 100% 50%;    /* #FF8A00 */
+    --brand-turquoise: 184 78% 42%; /* #10B9C6 */
+    --brand-petrol: 189 100% 24%;   /* #006A7C */
+    --brand-gold: 45 100% 58%;      /* #FFC928 */
+    --brand-capybara: 26 57% 46%;   /* #B96C32 */
+  }
+
+  .dark {
+    --background: 195 42% 7%;
+    --foreground: 180 22% 92%;
+
+    --card: 195 36% 10%;
+    --card-foreground: 180 22% 92%;
+
+    --popover: 195 36% 10%;
+    --popover-foreground: 180 22% 92%;
+
+    --primary: 123 52% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 32 100% 55%;
+    --secondary-foreground: 195 60% 10%;
+
+    --muted: 195 26% 16%;
+    --muted-foreground: 180 12% 62%;
+
+    --accent: 45 100% 58%;
+    --accent-foreground: 40 65% 12%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 195 26% 18%;
+    --input: 195 26% 18%;
+    --ring: 123 52% 45%;
+
+    --sidebar-background: 200 30% 9%;
+    --sidebar-foreground: 180 16% 72%;
+    --sidebar-primary: 123 52% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 123 30% 16%;
+    --sidebar-accent-foreground: 123 46% 72%;
+    --sidebar-border: 200 24% 16%;
+    --sidebar-ring: 123 52% 45%;
+
+    --success: 142 55% 45%;
+    --success-foreground: 0 0% 100%;
+    --gold: 45 100% 58%;
+    --gold-foreground: 40 65% 12%;
+    --turquoise: 184 78% 48%;
+    --warning: 38 92% 55%;
+
+    --brand-green: 109 55% 52%;
+    --brand-orange: 32 100% 55%;
+    --brand-turquoise: 184 78% 48%;
+    --brand-petrol: 189 90% 34%;
+    --brand-gold: 45 100% 60%;
+    --brand-capybara: 26 60% 52%;
+
+    /* No escuro as sombras precisam de mais peso (fundo já é escuro) */
+    --shadow-color: 195 60% 3%;
+    --shadow-xs: 0 1px 2px 0 hsl(var(--shadow-color) / 0.30);
+    --shadow-sm: 0 1px 2px -1px hsl(var(--shadow-color) / 0.40), 0 1px 3px 0 hsl(var(--shadow-color) / 0.35);
+    --shadow-md: 0 2px 4px -2px hsl(var(--shadow-color) / 0.45), 0 4px 12px -2px hsl(var(--shadow-color) / 0.45);
+    --shadow-lg: 0 4px 8px -4px hsl(var(--shadow-color) / 0.50), 0 12px 28px -6px hsl(var(--shadow-color) / 0.55);
+    --shadow-xl: 0 8px 16px -6px hsl(var(--shadow-color) / 0.55), 0 24px 48px -12px hsl(var(--shadow-color) / 0.65);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Âncoras (#financeiro, #painel…) não ficam sob a nav sticky de ~64px. */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Números financeiros (KPIs, valores, tabelas) com dígitos tabulares e mesma
+     largura — colunas alinhadas e leitura de valores mais firme. */
+  .tabular-nums,
+  th[data-numeric],
+  td[data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Títulos de página/seção na display arredondada (Baloo 2), com leve aperto
+     ótico. h3 (títulos de card) fica na Nunito bold p/ não pesar em telas densas. */
+  h1, h2 {
+    @apply font-display;
+  }
+  h1, h2, h3, .font-display {
+    letter-spacing: -0.01em;
+  }
+
+  /* Campo de telefone internacional (react-phone-number-input): o container
+     .tm-phone já tem a moldura do input; aqui só zeramos o estilo do <input>
+     interno para ele ficar transparente e herdar a tipografia. */
+  .tm-phone .PhoneInputInput {
+    border: 0;
+    background: transparent;
+    outline: none;
+    font: inherit;
+    color: hsl(var(--foreground));
+    min-width: 0;
+  }
+  .tm-phone .PhoneInputInput::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+  .tm-phone .PhoneInputCountrySelectArrow {
+    display: none; /* usamos o chevron do nosso seletor customizado */
+  }
+
+  /* Scrollbar discreta e coerente com a paleta (WebKit + Firefox) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.28);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Seleção de texto com a cor da marca */
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+    color: hsl(var(--foreground));
+  }
+
+  /* Foco visível consistente (teclado) sem poluir o clique de mouse */
+  :focus-visible {
+    outline: none;
+  }
+}
+
+/* ============================================================================
+   Utilitários de apresentação (Design System) — puramente visuais.
+   Reaproveitados por cards, superfícies, KPIs e cabeçalhos de página.
+   ============================================================================ */
+@layer components {
+  /* Superfície premium: hairline sutil + sombra discreta. Profundidade real,
+     sem peso. */
+  .surface {
+    @apply rounded-2xl border border-border/60 bg-card text-card-foreground shadow-xs;
+  }
+  /* Hover discreto — realça a borda/sombra, sem "pulo" gimmicky. */
+  .surface-hover {
+    @apply transition-[box-shadow,border-color] duration-200 ease-smooth hover:border-border hover:shadow-md;
+  }
+
+  /* Cabeçalho de página: título display com PRESENÇA (grande, aperto ótico). */
+  .page-title {
+    @apply font-display text-[1.7rem] font-bold tracking-[-0.02em] text-foreground sm:text-[2rem];
+  }
+  .page-subtitle {
+    @apply mt-1 text-sm text-muted-foreground;
+  }
+
+  /* Texto com gradiente de marca (títulos de destaque, wordmark em telas) */
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-primary via-brand-turquoise to-brand-petrol bg-clip-text text-transparent;
+  }
+
+  /* Chip/label de seção discreto */
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal: elementos entram suavemente ao aparecerem na viewport
+     (IntersectionObserver adiciona .is-visible). Espelha a qualidade de "reveal on
+     scroll" do template premium. Respeita prefers-reduced-motion (neutralizado abaixo). */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  /* Cascata: filhos revelam em sequência quando o contêiner fica visível. */
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
+  }
+  .reveal-stagger.is-visible > * { opacity: 1; transform: none; }
+  .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.07s; }
+  .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.14s; }
+  .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.21s; }
+  .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.28s; }
+  .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.35s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  /* Foco de teclado visível para links/botões "crus" (a global zera o outline;
+     os componentes shadcn têm ring próprio, mas <a>/<button> simples precisam deste). */
+  .focus-ring {
+    @apply rounded-sm outline-none ring-ring ring-offset-2 ring-offset-background focus-visible:ring-2;
+  }
+
+  /* Brilho radial decorativo reutilizável (cantos de card/hero) */
+  .glow-primary {
+    background: radial-gradient(circle at center, hsl(var(--primary) / 0.18), transparent 70%);
+  }
+
+  /* Stagger: filhos entram em cascata (fade-in-up com atraso incremental).
+     Aplicar .stagger no contêiner; cada filho direto ganha o delay. Puramente
+     decorativo e respeita prefers-reduced-motion (neutralizado abaixo). */
+  .stagger > * {
+    animation: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0.03s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.08s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.13s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.18s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.23s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.28s; }
+  .stagger > *:nth-child(7) { animation-delay: 0.33s; }
+  .stagger > *:nth-child(8) { animation-delay: 0.38s; }
+
+  /* Skeleton com brilho deslizante em vez de só pulse — leitura mais viva */
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--foreground) / 0.06),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+
+  /* Respeita quem prefere menos movimento: neutraliza animações/transições. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
