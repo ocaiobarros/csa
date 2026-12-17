@@ -204,6 +204,14 @@ async function buscarEq(fone: string, r: Rascunho, q: string): Promise<boolean> 
   return true;
 }
 
+/** 17/12/2026: antes de pedir a máquina: é para uma máquina ou insumo da manutenção (uso da oficina, lavagem, graxa para todas)? */
+export async function perguntarDestino(fone: string, r: Rascunho): Promise<void> {
+  r.esperando = null;
+  await gravarRascunho(fone, r);
+  await botoes(fone, "Isso é para uma máquina específica ou é *insumo da manutenção* (uso da oficina, material de lavagem, graxa para todas as máquinas…)?",
+    [{ id: "dst:maquina", titulo: "🚜 Para uma máquina" }, { id: "dst:insumo", titulo: "🧰 Insumo/oficina" }]);
+}
+
 async function pedirEq(fone: string, r: Rascunho, aviso = ""): Promise<void> {
   r.esperando = "eq";
   await gravarRascunho(fone, r);
@@ -225,6 +233,8 @@ export async function passoPeca(fone: string, r: Rascunho): Promise<boolean> {
       if (await buscarEq(fone, r, [r.prefixo, r.equipamento].filter(Boolean).join(" "))) return true;
       if (r.prefixo && r.equipamento && (await buscarEq(fone, r, r.prefixo))) return true;
     }
+    // não citou máquina: primeiro pergunta se é para uma máquina ou insumo da manutenção
+    if (!r.destino_ok && !r.prefixo && !r.equipamento) { await perguntarDestino(fone, r); return true; }
     await pedirEq(fone, r);
     return true;
   }

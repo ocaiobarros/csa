@@ -770,6 +770,37 @@ async function main(): Promise<void> {
   await toque(MAN, "req:cancelar");
   ok((await query("SELECT 1 FROM public.exec_rascunho WHERE fone=$1", [MAN])).rowCount === 0, "cancelar no meio: rascunho apagado");
 
+  console.log("\n== 17d. Insumo da manutenção (graxa para a oficina toda): sem máquina amarrada");
+  iaReq = { intencao: "pedir", tipo: "peca", itens: [{ descricao: "graxa", qtde: 20, unidade: "kg" }] };
+  await atender(msg(MAN, { texto: "20 kg de graxa pra oficina toda" }));
+  saidas = [];
+  await toque(MAN, "req:itens_ok");
+  ok(JSON.stringify(saidas[0]?.botoes) === JSON.stringify(["dst:maquina", "dst:insumo"]), "sem máquina citada: antes de pedir a máquina, pergunta se é para uma máquina ou insumo da manutenção " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 80))));
+  saidas = [];
+  await toque(MAN, "dst:insumo");
+  await toque(MAN, "req:sem_foto");
+  await toque(MAN, "req:emp:1");
+  await toque(MAN, "req:obra:11");
+  await toque(MAN, "req:crit:3");
+  ok(!saidas.some((x) => /plaqueta|qual máquina|horímetro|prefixo/i.test(x.corpo)), "insumo: não pede máquina, plaqueta, horímetro nem prefixo " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 60))));
+  const ri = saidas.at(-1)!;
+  ok(ri.corpo.includes("Uso: insumo da manutenção (sem máquina)") && ri.botoes[0] === "req:enviar", "resumo mostra que é insumo da manutenção " + JSON.stringify(ri.corpo));
+  await toque(MAN, "req:enviar");
+  const ci = criadas.at(-1)! as Record<string, any>;
+  ok(String(ci.observacao).includes("INSUMO DA MANUTENÇÃO") && !ci.equipamento && !ci.prefixo, "vai ao Compras como insumo, sem máquina " + JSON.stringify({ obs: ci.observacao, eq: ci.equipamento }));
+  await query("UPDATE public.exec_requisicoes SET encerrada=true WHERE cod_omie=$1", [777000 + criadas.length]);
+
+  console.log("\n== 17d2. Peça sem máquina citada: escolhe Para uma máquina e segue como antes");
+  iaReq = { intencao: "pedir", tipo: "peca", itens: [{ descricao: "filtro de ar", qtde: 1, codigo: "P828889" }] };
+  await atender(msg(MAN, { texto: "1 filtro de ar P828889" }));
+  saidas = [];
+  await toque(MAN, "req:itens_ok");
+  ok(saidas[0]?.botoes[1] === "dst:insumo", "pergunta máquina ou insumo");
+  saidas = [];
+  await toque(MAN, "dst:maquina");
+  ok(!!saidas[0]?.corpo.includes("Pra qual máquina") && saidas[0].botoes[0] === "eq:naocad", "para uma máquina: pede o prefixo, como antes");
+  await toque(MAN, "req:cancelar");
+
   console.log("\n== 17e. Caminhão de obra controlado por horas: horímetro e km");
   iaReq = { intencao: "pedir", itens: [{ descricao: "filtro de ar", qtde: 1, codigo: "P828889" }], prefixo: "OOJ7E65" };
   await atender(msg(MAN, { texto: "1 filtro de ar P828889 pro caminhão OOJ7E65" }));

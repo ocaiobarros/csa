@@ -55,6 +55,10 @@ export interface Rascunho {
   foto_ok?: boolean;                  // mandou foto ou disse que não tem
   categoria?: { codigo: string; nome: string };
   sem_prefixo?: boolean;              // citou máquina, mas disse que não tem prefixo
+  // 17/12/2026: antes de pedir a máquina, a pessoa diz se é para uma máquina ou insumo da manutenção (oficina, lavagem, graxa para todas)
+  destino_ok?: boolean;               // já respondeu
+  insumo?: boolean;                   // insumo da manutenção: sem máquina, sem plaqueta, sem horímetro
+  tipo_antes?: "peca" | "material";   // o tipo antes de virar insumo (volta se a pessoa trocar para máquina)
   // peça para equipamento
   eq?: Equip;                         // equipamento do cadastro, confirmado
   eq_opcoes?: Equip[];                // achados, esperando escolha/confirmação

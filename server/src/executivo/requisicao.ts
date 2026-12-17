@@ -333,7 +333,9 @@ async function proximo(n: Numero, fone: string, r: Rascunho): Promise<void> {
     else {
       r.esperando = "foto";
       await gravarRascunho(fone, r);
-      return void (await botoes(fone, "Manda uma foto de referência: da peça velha, da plaqueta, da etiqueta ou de onde vai. O comprador acerta a cotação de primeira e a foto fica no histórico.\n\nSem foto? Toca em Sem foto.",
+      return void (await botoes(fone, r.insumo
+        ? "Manda uma foto de referência: do produto, da embalagem ou da etiqueta (marca, tamanho). O comprador acerta a cotação de primeira e a foto fica no histórico.\n\nSem foto? Toca em Sem foto."
+        : "Manda uma foto de referência: da peça velha, da plaqueta, da etiqueta ou de onde vai. O comprador acerta a cotação de primeira e a foto fica no histórico.\n\nSem foto? Toca em Sem foto.",
         [{ id: "req:sem_foto", titulo: "Sem foto" }]));
     }
   }
@@ -367,7 +369,8 @@ async function proximo(n: Numero, fone: string, r: Rascunho): Promise<void> {
     await gravarRascunho(fone, r);
     return void (await botoes(fone, `Qual o prefixo da ${r.equipamento}? (ex.: "VA-03")`, [{ id: "req:sem_prefixo", titulo: "Não tem prefixo" }]));
   }
-  if (r.tipo !== "peca" && n.perfil === "manutencao" && !r.prefixo && !r.equipamento) {
+  if (r.tipo !== "peca" && n.perfil === "manutencao" && !r.prefixo && !r.equipamento && !r.insumo) {
+    if (!r.destino_ok) return void (await peca.perguntarDestino(fone, r));
     r.esperando = "equipamento";
     await gravarRascunho(fone, r);
     return void (await texto(fone, "Pra qual máquina? Me passa o prefixo e o que ela é (tipo \"MN-08 patrol\")."));
@@ -388,7 +391,7 @@ async function escolherCategoria(r: Rascunho, n: Numero): Promise<{ codigo: stri
   const lista = c.ok ? c.dados.categorias : [];
   if (!lista.length) return null;
   const out = await perguntar("Escolha a categoria financeira desta compra entre as opções (as que o Compras já usa). Responda só pela ferramenta, com o código exato de uma das opções.",
-    JSON.stringify({ perfil: PERFIS[n.perfil], itens: r.itens, maquina: [r.prefixo, r.equipamento].filter(Boolean).join(" "), opcoes: lista.map((x) => ({ codigo: x.codigo, nome: x.nome })) }), true,
+    JSON.stringify({ perfil: PERFIS[n.perfil], itens: r.itens, maquina: r.insumo ? "nenhuma: insumo da manutenção (uso geral da oficina)" : [r.prefixo, r.equipamento].filter(Boolean).join(" "), opcoes: lista.map((x) => ({ codigo: x.codigo, nome: x.nome })) }), true,
     { nome: "categoria", descricao: "Categoria escolhida", schema: { type: "object", properties: { codigo: { type: "string" } }, required: ["codigo"] } });
   const cod = String((out?.dados as { codigo?: string } | undefined)?.codigo ?? "");
   const x = lista.find((y) => y.codigo === cod) ?? lista[0];
@@ -401,6 +404,7 @@ async function resumo(fone: string, r: Rascunho): Promise<void> {
     ? ["*Confira a requisição*", "", ...peca.resumoPeca(r), "", r.itens.map(peca.itemTexto).join("\n"), "", `Empresa: ${r.empresa}`, `Obra: ${r.obra ? obraCurta(r.obra.nome) : "-"}`]
     : ["*Confira a requisição*", "", itensTexto(r.itens), "", `Empresa: ${r.empresa}`, `Obra: ${r.obra ? obraCurta(r.obra.nome) : "-"}`];
   if (r.tipo !== "peca" && (r.prefixo || r.equipamento)) l.push(`Máquina: ${[r.prefixo, r.equipamento].filter(Boolean).join(" · ")}`);
+  else if (r.insumo) l.push("Uso: insumo da manutenção (sem máquina)");
   l.push(`Urgência: ${NIVEIS[r.nivel!].nome}`);
   if (r.categoria) l.push(`Categoria: ${r.categoria.nome}`);
   if (r.observacao) l.push(`Obs.: ${r.observacao}`);
@@ -426,6 +430,16 @@ async function botao(n: Numero, fone: string, r: Rascunho | null, id: string): P
   { const rr = r; if (await peca.botaoPeca(fone, rr, id, () => proximo(n, fone, rr))) return; }
   if (id === "req:itens_ok") { r.itens_ok = true; await gravarRascunho(fone, r); return void (await proximo(n, fone, r)); }
   if (id === "req:mais") { r.itens_ok = false; r.esperando = "itens"; await gravarRascunho(fone, r); return void (await texto(fone, "Manda o que falta.")); }
+  if (id === "dst:maquina" || id === "dst:insumo") {
+    r.destino_ok = true;
+    r.insumo = id === "dst:insumo";
+    // insumo da manutenção: segue como material, sem máquina (nada de plaqueta, horímetro nem prefixo)
+    if (!r.insumo && r.tipo_antes) { r.tipo = r.tipo_antes; r.tipo_antes = undefined; }
+    if (r.insumo) Object.assign(r, { tipo_antes: r.tipo_antes ?? r.tipo, tipo: "material", eq: undefined, eq_livre: undefined, eq_opcoes: undefined, prefixo: undefined, equipamento: undefined });
+    r.esperando = null;
+    await gravarRascunho(fone, r);
+    return void (await proximo(n, fone, r));
+  }
   if (id === "req:sem_prefixo") { r.sem_prefixo = true; r.esperando = null; await gravarRascunho(fone, r); return void (await proximo(n, fone, r)); }
   if (id === "req:sem_foto" || id === "req:seguir") { r.foto_ok = true; r.esperando = null; await gravarRascunho(fone, r); return void (await proximo(n, fone, r)); }
   let m = /^req:emp:(\d+)$/.exec(id);
@@ -479,10 +493,11 @@ async function botao(n: Numero, fone: string, r: Rascunho | null, id: string): P
         (cs.ok ? cs.dados.categorias : []).slice(0, 10).map((x) => ({ id: `req:cat:${x.codigo}`, titulo: x.nome.slice(0, 24), descricao: x.nome.length > 24 ? x.nome : undefined }))));
     }
     if (c === "equipamento" && r.tipo === "peca") {
-      Object.assign(r, { eq: undefined, eq_livre: undefined, eq_opcoes: undefined, eq_lido: undefined, plaqueta: undefined, leitura: undefined, leitura_sem: undefined, leitura_lida: undefined, leitura2: undefined, leitura2_sem: undefined, leitura2_lida: undefined, prefixo: undefined, equipamento: undefined, eq_tentativas: 1 });
+      Object.assign(r, { eq: undefined, eq_livre: undefined, eq_opcoes: undefined, eq_lido: undefined, plaqueta: undefined, leitura: undefined, leitura_sem: undefined, leitura_lida: undefined, leitura2: undefined, leitura2_sem: undefined, leitura2_lida: undefined, prefixo: undefined, equipamento: undefined, eq_tentativas: 1, destino_ok: undefined, insumo: undefined });
       await gravarRascunho(fone, r);
       return void (await proximo(n, fone, r));
     }
+    if (c === "equipamento" && n.perfil === "manutencao") { Object.assign(r, { equipamento: undefined, prefixo: undefined, destino_ok: undefined, insumo: undefined }); await gravarRascunho(fone, r); return void (await proximo(n, fone, r)); }
     if (c === "equipamento") { r.equipamento = undefined; r.prefixo = undefined; r.esperando = "equipamento"; await gravarRascunho(fone, r); return void (await texto(fone, "Qual a máquina? Prefixo e equipamento (ex.: \"MN-08 motoniveladora\").")); }
     if (c === "obs") { r.esperando = "observacao"; await gravarRascunho(fone, r); return void (await texto(fone, "Escreva a observação para o comprador (prazo, local de entrega, fornecedor sugerido…).")); }
     await gravarRascunho(fone, r);
@@ -544,7 +559,7 @@ async function enviar(n: Numero, fone: string, r: Rascunho): Promise<void> {
   const itensEnvio = r.tipo === "peca" ? r.itens : await padronizarMaterial(r.itens);
   const res = await csa.criarRequisicao({
     ref, empresa: r.empresa, projeto: r.obra.codigo, itens: itensEnvio, nivel: r.nivel, equipamento: r.equipamento ?? "", prefixo: r.prefixo ?? "",
-    observacao: r.observacao ?? "", fotos: token && nFotos ? linkGaleria(token) : "", categoria: r.categoria.codigo,
+    observacao: [r.insumo ? "INSUMO DA MANUTENÇÃO (USO GERAL, SEM MÁQUINA)" : "", r.observacao ?? ""].filter(Boolean).join(" | "), fotos: token && nFotos ? linkGaleria(token) : "", categoria: r.categoria.codigo,
     solicitante: { nome: n.nome, perfil: PERFIS[n.perfil], fone, email: n.email ?? "" },
     ...(r.tipo === "peca" ? peca.dadosEnvio(r) : {}),
   });
