@@ -35,7 +35,7 @@ export interface Item {
   pronto?: boolean;
 }
 
-export type Esperando = "itens" | "detalhe" | "foto" | "obra_busca" | "equipamento" | "observacao"
+export type Esperando = "itens" | "detalhe" | "foto" | "obra_busca" | "categoria_busca" | "equipamento" | "observacao"
   | "eq" | "eq_livre" | "plaqueta" | "leitura" | "leitura_conf" | "leitura2" | "leitura2_conf" | "peca_codigo" | "peca_foto" | "peca_spec" | null;
 
 export interface Rascunho {
@@ -58,6 +58,9 @@ export interface Rascunho {
   // 17/12/2026: antes de pedir a máquina, a pessoa diz se é para uma máquina ou insumo da manutenção (oficina, lavagem, graxa para todas)
   destino_ok?: boolean;               // já respondeu
   insumo?: boolean;                   // insumo da manutenção: sem máquina, sem plaqueta, sem horímetro
+  // 17/12/2026: com a máquina vinculada, a pessoa diz se é compra de peças ou de serviço; a categoria de compra é ela quem escolhe (como a obra)
+  natureza?: "peca" | "servico";
+  cat_sugerida?: string;              // código sugerido pela IA (vai em primeiro no menu)
   tipo_antes?: "peca" | "material";   // o tipo antes de virar insumo (volta se a pessoa trocar para máquina)
   // peça para equipamento
   eq?: Equip;                         // equipamento do cadastro, confirmado

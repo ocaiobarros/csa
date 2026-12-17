@@ -204,6 +204,15 @@ async function buscarEq(fone: string, r: Rascunho, q: string): Promise<boolean> 
   return true;
 }
 
+/** 17/12/2026: com a máquina vinculada: é compra de peças ou de serviço (mão de obra, conserto, torno, borracharia)? */
+export async function perguntarNatureza(fone: string, r: Rascunho): Promise<void> {
+  r.esperando = null;
+  await gravarRascunho(fone, r);
+  const maq = r.eq ? r.eq.patrimonio : r.prefixo || r.eq_livre || r.equipamento || "máquina";
+  await botoes(fone, `Para a ${maq}: é compra de *peças* ou de *serviço* (conserto, mão de obra, torno, borracharia…)?`,
+    [{ id: "nat:peca", titulo: "🔩 Peças" }, { id: "nat:servico", titulo: "🛠️ Serviço" }]);
+}
+
 /** 17/12/2026: antes de pedir a máquina: é para uma máquina ou insumo da manutenção (uso da oficina, lavagem, graxa para todas)? */
 export async function perguntarDestino(fone: string, r: Rascunho): Promise<void> {
   r.esperando = null;
@@ -238,6 +247,8 @@ export async function passoPeca(fone: string, r: Rascunho): Promise<boolean> {
     await pedirEq(fone, r);
     return true;
   }
+  // 1b) com a máquina vinculada: compra de peças ou de serviço? (17/12/2026)
+  if (!r.natureza) { await perguntarNatureza(fone, r); return true; }
   // 2) plaqueta (uma vez por equipamento)
   if (!r.plaqueta) {
     const ja = r.eq ? await plaquetaJa(r.eq.patrimonio) : null;
@@ -273,7 +284,12 @@ export async function passoPeca(fone: string, r: Rascunho): Promise<boolean> {
     await botoes(fone, `Agora o ${medidorNome(u2)}: foto do painel ou o número.`, [{ id: "lt2:sem", titulo: "Não tenho como" }]);
     return true;
   }
-  // 4) cada item
+  // 4) cada item (serviço não tem código de peça, foto da peça nem cadastro de peça: o comprador cota o serviço)
+  if (r.natureza === "servico") {
+    for (const it of r.itens) { it.pronto = true; it.buscado = true; it.sem_codigo = it.sem_codigo ?? !it.codigo; it.sem_foto = it.sem_foto ?? !it.foto_ok; }
+    r.cur = undefined;
+    return false;
+  }
   for (let i = 0; i < r.itens.length; i++) {
     const it = r.itens[i];
     if (it.pronto) continue;
@@ -652,7 +668,7 @@ Nunca invente código, NCM nem item existente. Sem certeza, confianca "baixa".`;
  * do cadastro ou cadastra no padrão). Senão: marca para a fila da fiscal (Alenicia), com a nota do que foi achado.
  */
 /** Algum item vai para a pesquisa na internet (sem produto do cadastro e sem código, ou com código duvidoso). */
-export const precisaPesquisa = (r: Rascunho) => r.itens.some((it) => !it.produto && !it.pesquisa?.similares?.length);
+export const precisaPesquisa = (r: Rascunho) => r.natureza !== "servico" && r.itens.some((it) => !it.produto && !it.pesquisa?.similares?.length);
 
 export async function pesquisarCodigos(r: Rascunho): Promise<void> {
   const eq = r.eq ? { prefixo: r.eq.patrimonio, equipamento: r.eq.descricao, ano: r.eq.ano, serie: r.eq.chassi, plaqueta: r.eq_lido }

@@ -259,6 +259,11 @@ async function conversa(n: Numero, fone: string, r: Rascunho, msg: string, pront
     if (await peca.textoPeca(fone, r, msg, () => proximo(n, fone, r))) return;
   }
   const lista = await empresas();
+  if (r.esperando === "categoria_busca") {
+    r.esperando = null;
+    await gravarRascunho(fone, r);
+    return void (await menuCategoria(n, fone, r, msg.slice(0, 60)));
+  }
   if (r.esperando === "obra_busca") {
     r.esperando = null; r.obra_texto = msg.slice(0, 120); r.obra = undefined;
     await gravarRascunho(fone, r);
@@ -375,23 +380,58 @@ async function proximo(n: Numero, fone: string, r: Rascunho): Promise<void> {
     await gravarRascunho(fone, r);
     return void (await texto(fone, "Pra qual máquina? Me passa o prefixo e o que ela é (tipo \"MN-08 patrol\")."));
   }
+  if (r.tipo !== "peca" && n.perfil === "manutencao" && !r.insumo && (r.prefixo || r.equipamento) && !r.natureza) return void (await peca.perguntarNatureza(fone, r));
   if (!r.nivel) {
     await gravarRascunho(fone, r);
     return void (await menu(fone, "Qual a urgência?", "Escolher urgência", [5, 4, 3, 2].map((k) => ({ id: `req:crit:${k}`, titulo: NIVEIS[k].nome, descricao: NIVEIS[k].desc }))));
   }
-  if (!r.categoria) r.categoria = (await escolherCategoria(r, n)) ?? undefined;
+  if (!r.categoria) return void (await menuCategoria(n, fone, r));
   r.esperando = null;
   await gravarRascunho(fone, r);
   await resumo(fone, r);
 }
 
 /** Categoria financeira: a IA escolhe entre as que o Compras já usa na empresa (a mais usada, se a IA não responder). */
-async function escolherCategoria(r: Rascunho, n: Numero): Promise<{ codigo: string; nome: string } | null> {
-  const c = await csa.categorias(r.empresa!, 15);
-  const lista = c.ok ? c.dados.categorias : [];
+type Categoria = { codigo: string; nome: string; uso?: number };
+/** As categorias que cabem nesta compra (17/12/2026): serviço, peças, insumo da oficina ou todas (as mais usadas primeiro). */
+function categoriasDoCaso(r: Rascunho, lista: Categoria[]): Categoria[] {
+  const filtro = r.insumo ? /insumo|limpeza|lubrifica|combust|ferrament|epi|uniforme|conserva/i
+    : r.natureza === "servico" ? /servi[cç]|reforma|borrach|torno/i
+    : r.natureza === "peca" || r.tipo === "peca" ? /pe[cç]as|pneu|lubrifica|desgaste/i : null;
+  const cabem = filtro ? lista.filter((x) => filtro.test(x.nome)) : lista;
+  return cabem.length ? cabem : lista;
+}
+
+/** Menu da categoria de compra, como o da obra: a sugerida primeiro, as que cabem no caso e "Procurar outra". */
+async function menuCategoria(n: Numero, fone: string, r: Rascunho, busca = ""): Promise<void> {
+  const c = await csa.categorias(r.empresa!, 60);
+  const todas: Categoria[] = c.ok ? c.dados.categorias : [];
+  if (!todas.length) { r.categoria = undefined; r.esperando = null; await gravarRascunho(fone, r); return void (await resumo(fone, r)); }
+  let lista: Categoria[];
+  if (busca) {
+    const pal = busca.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase().split(/\s+/).filter((w) => w.length >= 3);
+    const plano = (s: string) => s.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase();
+    lista = todas.filter((x) => pal.some((w) => plano(x.nome).includes(w) || x.codigo.startsWith(busca.trim())));
+  } else {
+    if (!r.cat_sugerida) r.cat_sugerida = (await escolherCategoria(r, n, categoriasDoCaso(r, todas)))?.codigo ?? "";
+    const caso = categoriasDoCaso(r, todas);
+    const sug = todas.find((x) => x.codigo === r.cat_sugerida);
+    lista = [...(sug ? [sug] : []), ...caso.filter((x) => x.codigo !== sug?.codigo)];
+  }
+  r.esperando = null;
+  await gravarRascunho(fone, r);
+  const linhas = lista.slice(0, 9).map((x) => ({ id: `req:cat:${x.codigo}`, titulo: x.nome.slice(0, 24), descricao: `${x.codigo}${x.nome.length > 24 ? " · " + x.nome : ""}`.slice(0, 72) }));
+  linhas.push({ id: "req:cat:outra", titulo: "🔎 Procurar outra", descricao: "Escreva parte do nome da categoria" });
+  await menu(fone, busca && !lista.length ? `Não achei categoria com "${busca}". Escolha da lista ou procure de novo.`
+    : busca ? `Achei estas categorias com "${busca}". Qual é?` : "Em qual *categoria de compra* lançar? (a primeira é a que eu sugiro)", "Escolher categoria", linhas);
+}
+
+async function escolherCategoria(r: Rascunho, n: Numero, opcoes?: Categoria[]): Promise<{ codigo: string; nome: string } | null> {
+  const c = opcoes ? null : await csa.categorias(r.empresa!, 15);
+  const lista = opcoes ?? (c?.ok ? c.dados.categorias : []);
   if (!lista.length) return null;
   const out = await perguntar("Escolha a categoria financeira desta compra entre as opções (as que o Compras já usa). Responda só pela ferramenta, com o código exato de uma das opções.",
-    JSON.stringify({ perfil: PERFIS[n.perfil], itens: r.itens, maquina: r.insumo ? "nenhuma: insumo da manutenção (uso geral da oficina)" : [r.prefixo, r.equipamento].filter(Boolean).join(" "), opcoes: lista.map((x) => ({ codigo: x.codigo, nome: x.nome })) }), true,
+    JSON.stringify({ perfil: PERFIS[n.perfil], natureza: r.natureza === "servico" ? "serviço" : r.natureza === "peca" ? "peças" : undefined, itens: r.itens, maquina: r.insumo ? "nenhuma: insumo da manutenção (uso geral da oficina)" : [r.prefixo, r.equipamento].filter(Boolean).join(" "), opcoes: lista.map((x) => ({ codigo: x.codigo, nome: x.nome })) }), true,
     { nome: "categoria", descricao: "Categoria escolhida", schema: { type: "object", properties: { codigo: { type: "string" } }, required: ["codigo"] } });
   const cod = String((out?.dados as { codigo?: string } | undefined)?.codigo ?? "");
   const x = lista.find((y) => y.codigo === cod) ?? lista[0];
@@ -405,6 +445,7 @@ async function resumo(fone: string, r: Rascunho): Promise<void> {
     : ["*Confira a requisição*", "", itensTexto(r.itens), "", `Empresa: ${r.empresa}`, `Obra: ${r.obra ? obraCurta(r.obra.nome) : "-"}`];
   if (r.tipo !== "peca" && (r.prefixo || r.equipamento)) l.push(`Máquina: ${[r.prefixo, r.equipamento].filter(Boolean).join(" · ")}`);
   else if (r.insumo) l.push("Uso: insumo da manutenção (sem máquina)");
+  if (r.natureza) l.push(`Compra de: ${r.natureza === "servico" ? "serviço" : "peças"}`);
   l.push(`Urgência: ${NIVEIS[r.nivel!].nome}`);
   if (r.categoria) l.push(`Categoria: ${r.categoria.nome}`);
   if (r.observacao) l.push(`Obs.: ${r.observacao}`);
@@ -430,6 +471,13 @@ async function botao(n: Numero, fone: string, r: Rascunho | null, id: string): P
   { const rr = r; if (await peca.botaoPeca(fone, rr, id, () => proximo(n, fone, rr))) return; }
   if (id === "req:itens_ok") { r.itens_ok = true; await gravarRascunho(fone, r); return void (await proximo(n, fone, r)); }
   if (id === "req:mais") { r.itens_ok = false; r.esperando = "itens"; await gravarRascunho(fone, r); return void (await texto(fone, "Manda o que falta.")); }
+  if (id === "nat:peca" || id === "nat:servico") {
+    r.natureza = id === "nat:servico" ? "servico" : "peca";
+    r.categoria = undefined; r.cat_sugerida = undefined;
+    r.esperando = null;
+    await gravarRascunho(fone, r);
+    return void (await proximo(n, fone, r));
+  }
   if (id === "dst:maquina" || id === "dst:insumo") {
     r.destino_ok = true;
     r.insumo = id === "dst:insumo";
@@ -460,9 +508,10 @@ async function botao(n: Numero, fone: string, r: Rascunho | null, id: string): P
   }
   m = /^req:crit:(\d)$/.exec(id);
   if (m) { r.nivel = Number(m[1]); await gravarRascunho(fone, r); return void (await proximo(n, fone, r)); }
+  if (id === "req:cat:outra") { r.esperando = "categoria_busca"; await gravarRascunho(fone, r); return void (await texto(fone, "Escreve parte do nome da categoria (ex.: \"serviços\", \"peças linha pesada\", \"insumos\").")); }
   m = /^req:cat:(.+)$/.exec(id);
   if (m && r.empresa) {
-    const c = await csa.categorias(r.empresa, 15);
+    const c = await csa.categorias(r.empresa, 60);
     const x = c.ok ? c.dados.categorias.find((y) => y.codigo === m![1]) : undefined;
     if (x) r.categoria = { codigo: x.codigo, nome: x.nome };
     await gravarRascunho(fone, r);
@@ -483,15 +532,10 @@ async function botao(n: Numero, fone: string, r: Rascunho | null, id: string): P
       await descartarSoltas(fone); r.foto_ok = false;
       if (r.tipo === "peca") { if (r.plaqueta === "ok") r.plaqueta = undefined; for (const it of r.itens) { it.foto_ok = false; it.pronto = false; it.buscado = false; } }
     }
-    if (c === "empresa") { r.empresa = undefined; r.obra = undefined; r.obra_texto = undefined; r.categoria = undefined; }
+    if (c === "empresa") { r.empresa = undefined; r.obra = undefined; r.obra_texto = undefined; r.categoria = undefined; r.cat_sugerida = undefined; }
     if (c === "obra") { r.obra = undefined; r.obra_texto = undefined; }
     if (c === "nivel") r.nivel = undefined;
-    if (c === "categoria" && r.empresa) {
-      const cs = await csa.categorias(r.empresa, 9);
-      await gravarRascunho(fone, r);
-      return void (await menu(fone, "Qual a categoria da compra?", "Escolher categoria",
-        (cs.ok ? cs.dados.categorias : []).slice(0, 10).map((x) => ({ id: `req:cat:${x.codigo}`, titulo: x.nome.slice(0, 24), descricao: x.nome.length > 24 ? x.nome : undefined }))));
-    }
+    if (c === "categoria" && r.empresa) return void (await menuCategoria(n, fone, r));
     if (c === "equipamento" && r.tipo === "peca") {
       Object.assign(r, { eq: undefined, eq_livre: undefined, eq_opcoes: undefined, eq_lido: undefined, plaqueta: undefined, leitura: undefined, leitura_sem: undefined, leitura_lida: undefined, leitura2: undefined, leitura2_sem: undefined, leitura2_lida: undefined, prefixo: undefined, equipamento: undefined, eq_tentativas: 1, destino_ok: undefined, insumo: undefined });
       await gravarRascunho(fone, r);
@@ -550,7 +594,7 @@ async function enviar(n: Numero, fone: string, r: Rascunho): Promise<void> {
   const ref = `WA${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}${String(seq.rows[0].n).padStart(3, "0")}${Math.floor(Math.random() * 90 + 10)}`;
   // peça: o código que falta (ou que a IA acha que é de outra peça) é pesquisado na internet, sem perguntar nada à pessoa (04/12/2026)
   if (r.tipo === "peca" && peca.precisaPesquisa(r)) await texto(fone, "Estou conferindo a peça nos catálogos e no cadastro do Omie. Em alguns minutos abro a requisição e te mando o número.").catch(() => undefined);
-  if (r.tipo === "peca") {
+  if (r.tipo === "peca" && r.natureza !== "servico") {
     // 09/12/2026: sem silêncio. Se a pesquisa passar de 75 s, a pessoa recebe um segundo recado (o teto é 4 min e a requisição sai de qualquer jeito)
     const ainda = setTimeout(() => { texto(fone, "Ainda conferindo os códigos da peça, falta pouco. Sua requisição não se perdeu: já já te mando o número.").catch(() => undefined); }, 75000);
     await peca.pesquisarCodigos(r).catch((e) => logger.warn({ err: (e as Error).message }, "Executivo: pesquisa de código falhou")).finally(() => clearTimeout(ainda));
@@ -559,9 +603,10 @@ async function enviar(n: Numero, fone: string, r: Rascunho): Promise<void> {
   const itensEnvio = r.tipo === "peca" ? r.itens : await padronizarMaterial(r.itens);
   const res = await csa.criarRequisicao({
     ref, empresa: r.empresa, projeto: r.obra.codigo, itens: itensEnvio, nivel: r.nivel, equipamento: r.equipamento ?? "", prefixo: r.prefixo ?? "",
-    observacao: [r.insumo ? "INSUMO DA MANUTENÇÃO (USO GERAL, SEM MÁQUINA)" : "", r.observacao ?? ""].filter(Boolean).join(" | "), fotos: token && nFotos ? linkGaleria(token) : "", categoria: r.categoria.codigo,
+    observacao: [r.insumo ? "INSUMO DA MANUTENÇÃO (USO GERAL, SEM MÁQUINA)" : "", r.natureza === "servico" ? "COMPRA DE SERVIÇO" : "", r.observacao ?? ""].filter(Boolean).join(" | "), fotos: token && nFotos ? linkGaleria(token) : "", categoria: r.categoria.codigo,
     solicitante: { nome: n.nome, perfil: PERFIS[n.perfil], fone, email: n.email ?? "" },
     ...(r.tipo === "peca" ? peca.dadosEnvio(r) : {}),
+    servico: r.natureza === "servico",
   });
   await registrar(fone, "acao", "requisicao", null, ref, res.ok ? res.dados : { erro: res.erro, status: res.status });
   if (!res.ok || !res.dados.ok || !res.dados.cod) {

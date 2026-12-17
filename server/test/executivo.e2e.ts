@@ -70,7 +70,7 @@ function csaResponde(url: URL, init?: RequestInit): Response {
     const todas = [{ codigo: 11, nome: "1.1.2.2 - CT 099/25 - PAV. E DREN URBANA - BONITO/MS", uso: 9 }, { codigo: 12, nome: "1.1.2.1 - CT 090/25 - IMP/PAV MS-324 - AGUA CLARA/MS", uso: 20 }];
     return json({ obras: p.q ? todas.filter((o) => o.nome.toLowerCase().includes(String(p.q).toLowerCase())) : todas });
   }
-  if (p.acao === "req_categorias") return json({ categorias: [{ codigo: "2.19.94", nome: "Peças Mecânicas e Periféricas Linha Pesada", uso: 9 }, { codigo: "2.18.95", nome: "Materiais de Construção Diversos", uso: 5 }] });
+  if (p.acao === "req_categorias") return json({ categorias: [{ codigo: "2.19.94", nome: "Peças Mecânicas e Periféricas Linha Pesada", uso: 9 }, { codigo: "2.18.95", nome: "Materiais de Construção Diversos", uso: 5 }, { codigo: "2.19.88", nome: "Serviços Prestados Equipamentos Linha Pesada", uso: 4 }] });
   if (p.acao === "req_anotar") { anotacoes.push(p); return json({ ok: true }); }
   if (p.acao === "req_cancelar") { cancelados.push(p); return Number(p.cod) === 777001 ? json({ ok: false, virou_pedido: true, erro: "Essa requisição já virou pedido de compra (3600)." }, 422) : json({ ok: true }); }
   if (p.acao === "req_anexar") { anexos.push(p); return json({ ok: true, id: 1 }); }
@@ -209,6 +209,11 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
 let n = 0;
 const msg = (fone: string, t: Partial<Entrada>): Entrada => ({ fone, wamid: `wamid.in${++n}`, tipo: "texto", ...t });
 const toque = (fone: string, botao: string) => atender(msg(fone, { tipo: "botao", botao }));
+/** 17/12/2026: o menu de categoria aparece antes do resumo: escolhe a primeira (a sugerida). */
+async function cat(fone: string): Promise<void> {
+  const u = saidas.at(-1);
+  if (u?.linhas?.[0]?.startsWith("req:cat:")) await toque(fone, u.linhas[0]);
+}
 const passar = async (min: number) => {
   for (const t of ["exec_log SET criado_em = criado_em", "exec_contatos SET ativado_em = ativado_em", "exec_avisos SET ultimo_em = ultimo_em", "exec_despacho SET atualizado_em = atualizado_em"])
     await query(`UPDATE public.${t} - ($1 || ' minutes')::interval`, [String(min)]);
@@ -430,6 +435,10 @@ async function main(): Promise<void> {
   ok(saidas.length === 1 && saidas[0].linhas.length === 2 && saidas[0].linhas[1] === "req:emp:1", "só então pergunta a empresa (menu)");
   saidas = [];
   await toque(ENG, "req:emp:1");
+  ok(saidas.length === 1 && saidas[0].corpo.includes("categoria de compra") && saidas[0].linhas[0] === "req:cat:2.18.95" && saidas[0].linhas.at(-1) === "req:cat:outra",
+    "categoria: a pessoa escolhe num menu, a sugerida primeiro e Procurar outra (como a obra) " + JSON.stringify(saidas[0]?.linhas));
+  saidas = [];
+  await toque(ENG, "req:cat:2.18.95");
   ok(saidas.length === 1 && saidas[0].corpo.includes("filtro de óleo PSL 558") && saidas[0].corpo.includes("PAV. E DREN URBANA - BONITO/MS") && saidas[0].corpo.includes("P1 Crítico")
     && saidas[0].corpo.includes("Categoria: Materiais de Construção Diversos") && saidas[0].corpo.includes("Fotos: 1") && saidas[0].botoes[0] === "req:enviar", "resumo completo para conferir (obra achada, categoria escolhida, 1 foto)");
   saidas = [];
@@ -566,6 +575,8 @@ async function main(): Promise<void> {
     && JSON.stringify(saidas[0].botoes) === JSON.stringify(["eq:sel:6", "eq:outro"]), "acha a VA-06 no cadastro pelo prefixo e mostra o cartão para confirmar");
   saidas = [];
   await toque(MAN, "eq:sel:6");
+  saidas = [];
+  await toque(MAN, "nat:peca");
   ok(saidas.length === 1 && saidas[0].corpo.includes("plaqueta de identificação") && saidas[0].botoes[0] === "plq:sem", "pede a foto da plaqueta (ou Não consigo agora)");
   iaFoto = { legivel: true, fabricante: "Vögele", modelo: "Super 1300-2", numero_serie: "23110023", motor: "DEUTZ TCD 2013 L04" };
   saidas = [];
@@ -594,6 +605,7 @@ async function main(): Promise<void> {
   ok(buscasProd.at(-1)?.codigo === "0445120123", "busca no cadastro pelo código");
   saidas = [];
   await toque(MAN, "pr:ok:0");
+  await cat(MAN);
   const rs = saidas.at(-1)!;
   ok(rs.corpo.includes("Máquina: VA-06 · VIBRO ACABADORA VÖGELE SUPER 1300") && rs.corpo.includes("Plaqueta: foto ✓ · 5.432,5 h") && rs.corpo.includes("cód. 0445120123 · Bosch")
     && rs.corpo.includes("✓ no cadastro do Omie") && rs.corpo.includes("Fotos: 4") && rs.botoes[0] === "req:enviar", "resumo com máquina, plaqueta, horímetro, código e produto do Omie");
@@ -646,6 +658,8 @@ async function main(): Promise<void> {
   ok(saidas[0]?.corpo.includes("Achei 2 com") && JSON.stringify(saidas[0].linhas) === JSON.stringify(["eq:sel:6", "eq:sel:3", "eq:outro"]), "Engenharia cita a máquina: vira peça; duas acabadoras: menu para escolher");
   saidas = [];
   await toque(ENG, "eq:sel:6");
+  saidas = [];
+  await toque(ENG, "nat:peca");
   ok(saidas.length === 1 && saidas[0].corpo.includes("horímetro"), "a VA-06 já tem plaqueta: vai direto para o horímetro");
   saidas = [];
   await atender(msg(ENG, { texto: "5.440" }));
@@ -661,6 +675,7 @@ async function main(): Promise<void> {
   ok(!!saidas.at(-1)?.corpo.includes("Qual a bitola, o comprimento e os terminais"), "com a foto, a IA técnica pergunta o que falta para a mangueira");
   saidas = [];
   await atender(msg(ENG, { texto: "1/2, 1,20 m, JIC 90 nas duas" }));
+  await cat(ENG);
   const r17b = saidas.at(-1)!;
   ok(r17b.corpo.includes("Plaqueta: já temos") && r17b.corpo.includes("5.440 h") && r17b.corpo.includes("1/2; 1,20 M; JIC 90°") && r17b.botoes[0] === "req:enviar", "resumo: plaqueta já temos, horímetro, especificação respondida (atributos limpos pela IA)");
   saidas = [];
@@ -679,6 +694,8 @@ async function main(): Promise<void> {
   await toque(ENG, "req:itens_ok");
   await toque(ENG, "eq:sel:6");
   saidas = [];
+  await toque(ENG, "nat:peca");
+  saidas = [];
   await atender(msg(ENG, { texto: "5.450" }));
   await toque(ENG, "pc:semcod:0");
   iaPeca = [{ pergunta: "", descricao: "CORREIA TRAPEZOIDAL", especificacao: "" }];
@@ -687,6 +704,7 @@ async function main(): Promise<void> {
   const tx = saidas.find((x) => x.botoes[0] === "pr:ok:0");
   ok(!!tx && tx.corpo.includes("CORREIA TRAPEZOIDAL - T437052"), "sem código: cadastro com quase todas as palavras vira pergunta \"É essa?\" " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 80))));
   await toque(ENG, "pr:ok:0");
+  await cat(ENG);
   saidas = [];
   await toque(ENG, "req:enviar");
   const c2 = criadas.at(-1)! as Record<string, any>;
@@ -698,6 +716,8 @@ async function main(): Promise<void> {
   await atender(msg(ENG, { texto: "1 filtro de ar do motor pra acabadora em bonito" }));
   await toque(ENG, "req:itens_ok");
   await toque(ENG, "eq:sel:6");
+  saidas = [];
+  await toque(ENG, "nat:peca");
   await atender(msg(ENG, { texto: "5.460" }));
   await toque(ENG, "pc:semcod:0");
   iaPeca = [{ pergunta: "Qual o código do filtro?", descricao: "FILTRO DE AR DO MOTOR" },
@@ -706,6 +726,7 @@ async function main(): Promise<void> {
   await toque(ENG, "pc:semfoto:0");
   saidas = [];
   await atender(msg(ENG, { texto: "código fabricante 4798987" }));
+  await cat(ENG);
   const rs3 = saidas.at(-1)!;
   ok(!saidas.some((x) => x.corpo.includes("TAMPA") || x.botoes.some((b) => b.startsWith("pc:cod"))) && rs3?.corpo.includes("cód. 4798987") && !rs3.corpo.includes("vai ser cadastrado")
     && rs3.botoes[0] === "req:enviar", "silencioso: guarda o código só com números, não pergunta nada sobre o alerta e o resumo não mostra prévia de cadastro " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 80))));
@@ -723,6 +744,8 @@ async function main(): Promise<void> {
   await atender(msg(ENG, { texto: "1 peça do motor pra acabadora em bonito" }));
   await toque(ENG, "req:itens_ok");
   await toque(ENG, "eq:sel:6");
+  saidas = [];
+  await toque(ENG, "nat:peca");
   await atender(msg(ENG, { texto: "5.470" }));
   await toque(ENG, "pc:semcod:0");
   iaPeca = [{ pergunta: "Qual peça do motor?", descricao: "PEÇA DO MOTOR", vaga: true }, { pergunta: "", descricao: "FILTRO DE ÓLEO DO MOTOR", especificacao: "", vaga: false }];
@@ -737,6 +760,7 @@ async function main(): Promise<void> {
   await atender(msg(ENG, { texto: "é o filtro de óleo do motor" }));
   ok(iaPeca.length === 0 && !saidas.some((x) => x.corpo.includes("uma foto da peça") || x.corpo.includes("fica guardada aqui")), "escreveu o nome da peça: a IA relê e libera " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 80))));
   if (saidas.at(-1)?.botoes[0] === "pr:ok:0") { saidas = []; await toque(ENG, "pr:nao:0"); }
+  await cat(ENG);
   ok(saidas.at(-1)?.botoes[0] === "req:enviar", "segue para o resumo " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 80))));
   saidas = [];
   await toque(ENG, "req:enviar");
@@ -762,6 +786,7 @@ async function main(): Promise<void> {
   saidas = [];
   await toque(MAN, "eq:naocad");
   await atender(msg(MAN, { texto: "rolo compactador dynapac ca250 alugado" }));
+  await toque(MAN, "nat:peca");
   ok(!!saidas.at(-1)?.corpo.includes("plaqueta de identificação"), "fora do cadastro: descreve e a plaqueta é pedida");
   saidas = [];
   await toque(MAN, "plq:sem");
@@ -782,6 +807,7 @@ async function main(): Promise<void> {
   await toque(MAN, "req:emp:1");
   await toque(MAN, "req:obra:11");
   await toque(MAN, "req:crit:3");
+  await cat(MAN);
   ok(!saidas.some((x) => /plaqueta|qual máquina|horímetro|prefixo/i.test(x.corpo)), "insumo: não pede máquina, plaqueta, horímetro nem prefixo " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 60))));
   const ri = saidas.at(-1)!;
   ok(ri.corpo.includes("Uso: insumo da manutenção (sem máquina)") && ri.botoes[0] === "req:enviar", "resumo mostra que é insumo da manutenção " + JSON.stringify(ri.corpo));
@@ -801,6 +827,41 @@ async function main(): Promise<void> {
   ok(!!saidas[0]?.corpo.includes("Pra qual máquina") && saidas[0].botoes[0] === "eq:naocad", "para uma máquina: pede o prefixo, como antes");
   await toque(MAN, "req:cancelar");
 
+  console.log("\n== 17d3. Máquina vinculada → serviço → categoria escolhida pela pessoa (procurando outra)");
+  iaReq = { intencao: "pedir", tipo: "peca", itens: [{ descricao: "conserto do radiador", qtde: 1 }], prefixo: "VA-06", empresa: "INFRA+ S/A - Filial", obra_texto: "bonito", nivel: 3 };
+  await atender(msg(MAN, { texto: "conserto do radiador da va 06" }));
+  await toque(MAN, "req:itens_ok");
+  saidas = [];
+  await toque(MAN, "eq:sel:6");
+  ok(JSON.stringify(saidas[0]?.botoes) === JSON.stringify(["nat:peca", "nat:servico"]) && saidas[0].corpo.includes("VA-06"), "com a máquina vinculada: pergunta se é peças ou serviço " + JSON.stringify(saidas[0]?.corpo));
+  saidas = [];
+  await toque(MAN, "nat:servico");
+  for (let i = 0; i < 4; i++) {
+    const u = saidas.at(-1);
+    if (u?.botoes[0] === "plq:sem") { saidas = []; await toque(MAN, "plq:sem"); }
+    else if (u?.botoes[0] === "lt:sem") { saidas = []; await atender(msg(MAN, { texto: "5600" })); }
+    else if (u?.botoes[0] === "lt:ok") { saidas = []; await toque(MAN, "lt:ok"); }
+  }
+  const mc = saidas.at(-1);
+  ok(!saidas.some((x) => /código da peça|foto da peça/i.test(x.corpo)) && mc?.linhas[0] === "req:cat:2.19.88" && mc.linhas.at(-1) === "req:cat:outra",
+    "serviço: não pede código nem foto da peça; o menu de categoria traz primeiro as de serviço " + JSON.stringify(saidas.map((x) => [x.corpo.slice(0, 50), x.linhas])));
+  saidas = [];
+  await toque(MAN, "req:cat:outra");
+  ok(!!saidas[0]?.corpo.includes("parte do nome da categoria"), "Procurar outra: pede parte do nome");
+  saidas = [];
+  await atender(msg(MAN, { texto: "linha pesada" }));
+  ok(JSON.stringify(saidas[0]?.linhas) === JSON.stringify(["req:cat:2.19.94", "req:cat:2.19.88", "req:cat:outra"]), "acha as categorias pelo nome " + JSON.stringify(saidas[0]?.linhas));
+  saidas = [];
+  await toque(MAN, "req:cat:2.19.88");
+  const rsv = saidas.at(-1)!;
+  ok(rsv.corpo.includes("Compra de: serviço") && rsv.corpo.includes("Categoria: Serviços Prestados Equipamentos Linha Pesada") && rsv.botoes[0] === "req:enviar", "resumo: serviço e a categoria escolhida " + JSON.stringify(rsv.corpo));
+  saidas = [];
+  await toque(MAN, "req:enviar");
+  const csv = criadas.at(-1)! as Record<string, any>;
+  ok(csv.servico === true && csv.categoria === "2.19.88" && String(csv.observacao).includes("COMPRA DE SERVIÇO") && !saidas.some((x) => x.corpo.includes("conferindo a peça")),
+    "vai ao Compras como serviço, na categoria escolhida, sem pesquisa de código " + JSON.stringify({ s: csv.servico, c: csv.categoria, o: csv.observacao }));
+  await query("UPDATE public.exec_requisicoes SET encerrada=true WHERE cod_omie=$1", [777000 + criadas.length]);
+
   console.log("\n== 17e. Caminhão de obra controlado por horas: horímetro e km");
   iaReq = { intencao: "pedir", itens: [{ descricao: "filtro de ar", qtde: 1, codigo: "P828889" }], prefixo: "OOJ7E65" };
   await atender(msg(MAN, { texto: "1 filtro de ar P828889 pro caminhão OOJ7E65" }));
@@ -808,6 +869,8 @@ async function main(): Promise<void> {
   await toque(MAN, "req:itens_ok");
   ok(saidas[0]?.corpo.includes("*CB-160*"), "acha o caminhão pela placa");
   await toque(MAN, "eq:sel:9");
+  saidas = [];
+  await toque(MAN, "nat:peca");
   saidas = [];
   await toque(MAN, "plq:sem");
   ok(!!saidas[0]?.corpo.includes("horímetro e o hodômetro (km)"), "pede horímetro e km juntos");
@@ -827,6 +890,7 @@ async function main(): Promise<void> {
   await toque(MAN, "req:obra:11");
   saidas = [];
   await toque(MAN, "req:crit:3");
+  await cat(MAN);
   const rk = saidas.at(-1)!;
   ok(rk.corpo.includes("Plaqueta: sem foto · 8.123 h · 154.321 km") && rk.botoes[0] === "req:enviar", "resumo com as duas leituras " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 80))));
   saidas = [];
@@ -844,6 +908,8 @@ async function main(): Promise<void> {
   await atender(msg(MAN, { texto: "1 filtro de oleo 2185177 pra va 06" }));
   await toque(MAN, "req:itens_ok");
   await toque(MAN, "eq:sel:6");
+  saidas = [];
+  await toque(MAN, "nat:peca");
   await atender(msg(MAN, { texto: "5500" }));
   saidas = [];
   await toque(MAN, "pc:semfoto:0");
@@ -851,6 +917,7 @@ async function main(): Promise<void> {
   ok(!!sim && sim.corpo.includes("pelo código similar 17535679") && sim.corpo.includes("FILTRO DE ÓLEO DO MOTOR - 17535679"), "acha o produto pelo similar e diz por qual código " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 60))));
   saidas = [];
   await toque(MAN, "pr:ok:0");
+  await cat(MAN);
   await toque(MAN, "req:enviar");
   const cf = criadas.at(-1)! as Record<string, any>;
   ok(cf.itens[0].produto === "17535679" && String(cf.itens[0].similares).includes("17535679, Fleetguard LF4054") && cf.itens[0].duplicados === "076091UN"
