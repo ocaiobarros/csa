@@ -873,6 +873,54 @@ async function main(): Promise<void> {
     && al.botoes[0] === "req:itens_ok", "anota cada linha da lista, com a quantidade e sem o traço " + JSON.stringify(al?.corpo));
   await toque(MAN, "req:cancelar");
 
+  console.log("\n== 17d5. Item mandado sozinho não vira observação; \"não possui\" encerra as perguntas; corrigir um item só");
+  iaReq = { intencao: "pedir", tipo: "peca", itens: [{ descricao: "guia da valvula rele", qtde: 2 }], prefixo: "VA-06", empresa: "INFRA+ S/A - Filial", obra_texto: "bonito", nivel: 3 };
+  await atender(msg(MAN, { texto: "02 - GUIA DA VALV RELE pra va 06" }));
+  iaReq = { intencao: "pedir", itens: [], observacao: "REP FRONTAL VALV ACION C/EMERG 4G" }; // o erro de hoje: a linha virou observação
+  saidas = [];
+  await atender(msg(MAN, { texto: "01 - REP FRONTAL VALV ACION C/EMERG 4G" }));
+  const ob = saidas.at(-1);
+  ok(!!ob?.corpo.includes("• 2 guia da valvula rele") && ob.corpo.includes("• 1 REP FRONTAL VALV ACION C/EMERG 4G") && ob.botoes[0] === "req:itens_ok", "linha com quantidade mandada depois entra como item " + JSON.stringify(ob?.corpo));
+  await toque(MAN, "req:itens_ok");
+  await toque(MAN, "eq:sel:6");
+  await toque(MAN, "nat:peca");
+  for (let i = 0; i < 3; i++) {
+    const u = saidas.at(-1);
+    if (u?.botoes[0] === "plq:sem") await toque(MAN, "plq:sem");
+    else if (u?.botoes[0] === "lt:sem") await atender(msg(MAN, { texto: "5700" }));
+    else if (u?.botoes[0] === "lt:ok") await toque(MAN, "lt:ok");
+  }
+  await toque(MAN, "pc:semcod:0");
+  iaPeca = [{ pergunta: "Qual o código gravado na guia?", descricao: "GUIA DA VÁLVULA RELÉ", vaga: false }, { pergunta: "Qual o lado?", descricao: "GUIA DA VÁLVULA RELÉ", vaga: false }];
+  saidas = [];
+  await toque(MAN, "pc:semfoto:0");
+  ok(!!saidas.at(-1)?.corpo.includes("Qual o código gravado na guia?"), "pergunta o detalhe do item 1 " + JSON.stringify(saidas.map((x) => [x.corpo.slice(0, 90), x.botoes])));
+  saidas = [];
+  await atender(msg(MAN, { texto: "não possui" }));
+  ok(!saidas.some((x) => x.corpo.includes("Item 1/2") && !x.corpo.includes("Item 2/2")) && !!saidas.at(-1)?.corpo.includes("Item 2/2"), "\"não possui\": não pergunta mais do item 1, vai para o 2 " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 60))));
+  // item vago (a Helena insiste na foto): "não possui" também segue em frente
+  iaPeca = [{ pergunta: "", descricao: "REPARO", vaga: true }];
+  await toque(MAN, "pc:semcod:1");
+  saidas = [];
+  await toque(MAN, "pc:semfoto:1");
+  ok(!!saidas.at(-1)?.corpo.includes("Só com isso o Compras não consegue"), "peça vaga: pede a foto ou o nome uma vez");
+  iaPeca = [];
+  saidas = [];
+  await atender(msg(MAN, { texto: "não possui" }));
+  ok(!saidas.some((x) => x.corpo.includes("Ainda não deu para saber")), "\"não possui\" na peça vaga: não insiste de novo " + JSON.stringify(saidas.map((x) => x.corpo.slice(0, 60))));
+  await cat(MAN);
+  saidas = [];
+  await toque(MAN, "req:corrigir");
+  ok(saidas[0]?.linhas.slice(0, 3).join() === "req:fix:item,req:mais,req:fix:itens", "Corrigir: tirar/trocar um item e adicionar, sem refazer a lista " + JSON.stringify(saidas[0]?.linhas));
+  saidas = [];
+  await toque(MAN, "req:fix:item");
+  ok(!!saidas[0]?.corpo.includes("1. 2 guia da valvula rele") && saidas[0].corpo.includes("2. 1 REP FRONTAL"), "mostra a lista numerada " + JSON.stringify(saidas[0]?.corpo));
+  iaReq = { intencao: "pedir", itens: [{ descricao: "guia da valvula rele", qtde: 3 }] };
+  saidas = [];
+  await atender(msg(MAN, { texto: "tira o 2 e o 1 são 3" }));
+  ok(!!saidas.at(-1)?.corpo.includes("• 3 guia da valvula rele") && !saidas.at(-1)!.corpo.includes("REP FRONTAL"), "a correção muda só o que foi pedido " + JSON.stringify(saidas.at(-1)?.corpo));
+  await toque(MAN, "req:cancelar");
+
   console.log("\n== 17e. Caminhão de obra controlado por horas: horímetro e km");
   iaReq = { intencao: "pedir", itens: [{ descricao: "filtro de ar", qtde: 1, codigo: "P828889" }], prefixo: "OOJ7E65" };
   await atender(msg(MAN, { texto: "1 filtro de ar P828889 pro caminhão OOJ7E65" }));

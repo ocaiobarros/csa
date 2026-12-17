@@ -57,6 +57,8 @@ async function empresas(): Promise<string[]> {
 const EXTRAIR = `Você ajuda o CSA-Infra+, atendimento do Compras do Grupo Inframais, a montar uma REQUISIÇÃO DE COMPRA a partir do que um funcionário de obra escreve no WhatsApp.
 Devolva SOMENTE pela ferramenta. Regras:
 - itens: a lista COMPLETA de materiais depois desta mensagem (junte com os itens que já estavam, aplicando correções como "troca", "tira", "muda para 4").
+  "O 3", "item 5": número do item na ordem de "Já anotado", contando de 1. Item que ele não mudou: devolva com a descricao EXATAMENTE igual à de "Já anotado".
+  Toda linha que começa com quantidade ("01 - REP VALV", "2 filtro") é um ITEM, nunca observação.
   Cada item: descricao (clara, com medida/modelo/marca se ele disse), qtde (número; se não disse, 1), unidade (un, pç, m, kg, l, cx, rolo, par, jogo, sc...; se não disse, deixe vazio).
 - empresa: só se ele citar claramente uma das empresas da lista (devolva o nome exato da lista).
 - obra_texto: o que ele disse sobre a obra/local (cidade, rodovia, contrato), se disse.
@@ -99,6 +101,9 @@ async function extrair(r: Rascunho, msg: string, perfil: string): Promise<Extrai
 }
 
 /** Lista escrita uma por linha, com a quantidade na frente ("10 - ABRAC PLASTICA", "02 BUCHA"): 2 ou mais linhas assim. */
+/** Mensagem que é só lista: toda linha começa com quantidade e tem nome ("01 - REP VALV RELE", "2 filtro de ar", "01 metro - MANGUEIRA"). */
+const LINHA_ITEM = /^\s*[-•*]?\s*\d+(?:[.,]\d+)?\s*(?:x\s*)?(?:[-–:]\s*)?\S*\s*[-–:]?\s*\p{L}{2,}/u;
+const listaPura = (msg: string) => { const l = msg.split(/\n/).map((x) => x.trim()).filter(Boolean); return l.length > 0 && l.length <= 40 && l.every((x) => LINHA_ITEM.test(x) && /^\s*[-•*]?\s*\d+(?:[.,]\d+)?(\s|-|–|x)/i.test(x)); };
 const pareceLista = (msg: string) => msg.split(/\n/).filter((l) => /^\s*[-•*]?\s*\d+(?:[.,]\d+)?\s*\S/.test(l)).length >= 2;
 
 /** Sem IA: cada linha "2 filtro de óleo" vira um item. */
@@ -293,7 +298,18 @@ async function conversa(n: Numero, fone: string, r: Rascunho, msg: string, pront
     await gravarRascunho(fone, r);
     return void (await proximo(n, fone, r));
   }
-  const x = pronta !== undefined ? pronta : await extrair(r, r.esperando === "detalhe" && r.pergunta ? `(Resposta à pergunta "${r.pergunta}") ${msg}` : msg, PERFIS[n.perfil]);
+  let x: Extraido | null;
+  if (!r.corrigindo && r.esperando !== "detalhe" && listaPura(msg)) {
+    // 17/12/2026: linhas com quantidade na frente são itens novos, somados aos que já estavam. A IA só lê estas linhas (sem juntar
+    // com a lista anterior, que era onde um item sumia ou virava observação); se ela não devolver uma linha por item, vale cada linha.
+    const y = pronta !== undefined ? pronta : await extrair(vazio(), msg, PERFIS[n.perfil]);
+    const linhas = msg.split(/\n/).map((l) => l.trim()).filter(Boolean).length;
+    const novos = y?.itens?.length === linhas ? y.itens : itensSemIa(msg);
+    x = { ...(y ?? {}), intencao: "pedir", observacao: undefined, pergunta: y?.itens?.length === linhas ? y.pergunta : undefined, itens: [...r.itens.map((i) => ({ ...i })), ...novos] };
+  } else {
+    x = pronta !== undefined ? pronta : await extrair(r, r.esperando === "detalhe" && r.pergunta ? `(Resposta à pergunta "${r.pergunta}") ${msg}` : msg, PERFIS[n.perfil]);
+  }
+  r.corrigindo = undefined;
   if (x?.intencao === "cancelar" && !r.itens.length) { await apagarRascunho(fone); return void (await escolherCancelamento(fone, n)); }
   if (x?.intencao === "cancelar") { await apagarRascunho(fone); await descartarSoltas(fone); return void (await texto(fone, variar(["Beleza, descartei.", "Tranquilo, apaguei esse rascunho.", "Fechou, descartado."]))); }
   if (x?.intencao === "status" && !r.itens.length) return void (await minhas(fone, n));
@@ -524,13 +540,20 @@ async function botao(n: Numero, fone: string, r: Rascunho | null, id: string): P
   if (id === "req:cancelar") { await apagarRascunho(fone); await descartarSoltas(fone); return void (await texto(fone, variar(["Beleza, descartei.", "Tranquilo, apaguei esse rascunho.", "Fechou, descartado."]))); }
   if (id === "req:corrigir") {
     return void (await menu(fone, "O que você quer corrigir?", "Corrigir", [
-      { id: "req:fix:itens", titulo: "Material e quantidade" }, { id: "req:fix:foto", titulo: "Fotos" }, { id: "req:fix:empresa", titulo: "Empresa" }, { id: "req:fix:obra", titulo: "Obra" },
+      { id: "req:fix:item", titulo: "Tirar ou trocar item", descricao: "Muda um item sem refazer a lista" }, { id: "req:mais", titulo: "Adicionar item", descricao: "Os outros itens continuam" },
+      { id: "req:fix:itens", titulo: "Refazer a lista toda" }, { id: "req:fix:foto", titulo: "Fotos" }, { id: "req:fix:empresa", titulo: "Empresa" }, { id: "req:fix:obra", titulo: "Obra" },
       { id: "req:fix:equipamento", titulo: "Máquina / prefixo" }, { id: "req:fix:nivel", titulo: "Urgência" }, { id: "req:fix:categoria", titulo: "Categoria" }, { id: "req:fix:obs", titulo: "Observação" },
     ]));
   }
   m = /^req:fix:(\w+)$/.exec(id);
   if (m) {
     const c = m[1];
+    if (c === "item") {
+      r.esperando = "itens";
+      r.corrigindo = true;
+      await gravarRascunho(fone, r);
+      return void (await texto(fone, `Qual item muda? Escreve o número e o que fazer (ex.: "tira o 3", "o 5 são 4", "troca o 2 por sensor ABS 400 mm").\n\n${r.itens.map((i, k) => `${k + 1}. ${qt(i.qtde)}${i.unidade ? " " + i.unidade : ""} ${i.descricao}`).join("\n")}`));
+    }
     if (c === "itens") { r.itens = []; r.itens_ok = false; r.perguntou = false; r.esperando = "itens"; await gravarRascunho(fone, r); return void (await texto(fone, "Mande a lista de novo, completa (um item por linha, com a quantidade).")); }
     if (c === "foto") {
       await descartarSoltas(fone); r.foto_ok = false;

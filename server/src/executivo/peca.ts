@@ -154,7 +154,9 @@ export function generica(it: Item): boolean {
 }
 
 /** Sem código, sem foto e sem saber que peça é: ninguém consegue cotar (nem a pesquisa na internet, nem a Alenicia, nem o Compras). */
-const semNada = (it: Item) => !!it.vaga && !it.codigo && !it.foto_ok && !it.produto && !it.candidato;
+const semNada = (it: Item) => !!it.vaga && !it.codigo && !it.foto_ok && !it.produto && !it.candidato && !it.desconhece;
+/** "não possui", "não sei", "não tenho", "sem número": a pessoa não tem como informar (17/12/2026: Tiago respondeu isso 15 vezes). */
+export const naoSabe = (msg: string) => /^\s*(n[aã]+o+|nada|nenhum|sem\b|desconhe[cç]o)|n[aã]o\s+(possui|sei|tenho|tem|consigo|d[aá]|h[aá])/i.test(msg.trim());
 
 // ---------------------------------------------------------------- passos (true = perguntou algo e parou)
 
@@ -320,7 +322,7 @@ export async function passoPeca(fone: string, r: Rascunho): Promise<boolean> {
       await texto(fone, `${nome}\n${it.pergunta}`);
       return true;
     }
-    if ((it.perguntas ?? 0) < MAX_PERGUNTAS && !it.final && !(it.produto && it.codigo)) {
+    if ((it.perguntas ?? 0) < MAX_PERGUNTAS && !it.final && !it.desconhece && !(it.produto && it.codigo)) {
       const x = await especificar(r, it);
       aplicarEspecificada(it, x);
       const p = (x?.pergunta || "").trim();
@@ -456,7 +458,7 @@ export async function textoPeca(fone: string, r: Rascunho, msg: string, seguir: 
   if (!it) return false;
   if (e === "peca_codigo") {
     if (pareceCodigo(msg)) { it.codigo = msg.trim().toUpperCase().slice(0, 60); }
-    else if (/n[aã]o\s*(tenho|sei|tem)|sem c[oó]d/i.test(msg)) { it.sem_codigo = true; }
+    else if (/n[aã]o\s*(tenho|sei|tem)|sem c[oó]d/i.test(msg) || naoSabe(msg)) { it.sem_codigo = true; }
     else { it.spec = [it.spec, msg.slice(0, 300)].filter(Boolean).join("; "); it.sem_codigo = true; }
     r.esperando = null;
     await gravarRascunho(fone, r);
@@ -464,6 +466,14 @@ export async function textoPeca(fone: string, r: Rascunho, msg: string, seguir: 
     return true;
   }
   if (e === "peca_foto") {
+    if (naoSabe(msg)) {
+      // 17/12/2026: não tem foto nem como descrever: segue sem insistir
+      Object.assign(it, { desconhece: true, sem_foto: true, perguntas: MAX_PERGUNTAS });
+      r.esperando = null;
+      await gravarRascunho(fone, r);
+      await seguir();
+      return true;
+    }
     // escreveu em vez de mandar foto: vale como especificação; a foto continua faltando (pergunta de novo, com o botão)
     it.spec = [it.spec, msg.slice(0, 300)].filter(Boolean).join("; ");
     // peça vaga: a IA relê com o que ele escreveu (pode ter dito qual peça é)
@@ -475,6 +485,8 @@ export async function textoPeca(fone: string, r: Rascunho, msg: string, seguir: 
   if (e === "peca_spec") {
     it.spec = [it.spec, `${it.pergunta ? it.pergunta.replace(/\?+\s*$/, "") + ": " : ""}${msg.slice(0, 300)}`].filter(Boolean).join("; ");
     it.pergunta = undefined;
+    // não sabe: não pergunta mais nada deste item (segue para o Compras com o que tem)
+    if (naoSabe(msg)) { it.desconhece = true; it.perguntas = MAX_PERGUNTAS; }
     // 04/12/2026: código só com números ("código fabricante 4798987") também vale, quando a pessoa fala em código
     const c = msg.trim().split(/\s+/).map((w) => w.replace(/[.,;:]+$/, "")).find((w) => /\d/.test(w) && w.replace(/\D/g, "").length >= 4 && (/[a-z]/i.test(w) || /c[oó]d/i.test(msg)) && w.length >= 5);
     if (!it.codigo && c && /c[oó]d/i.test(msg)) { it.codigo = c.toUpperCase(); it.buscado = false; }

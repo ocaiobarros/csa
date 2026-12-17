@@ -9,6 +9,7 @@ export interface Item {
   codigo?: string;            // código da peça/do fabricante
   marca?: string;
   spec?: string;              // especificação: respostas às perguntas técnicas
+  desconhece?: boolean;       // 17/12/2026: respondeu "não possui"/"não sei": a Helena não pergunta mais nada deste item
   padrao?: string;            // descrição padronizada pela IA (vai para o comprador)
   atributos?: string;         // especificação limpa pela IA: só os atributos confirmados (04/12/2026)
   final?: boolean;            // a IA já releu tudo depois da última resposta
@@ -60,6 +61,7 @@ export interface Rascunho {
   insumo?: boolean;                   // insumo da manutenção: sem máquina, sem plaqueta, sem horímetro
   // 17/12/2026: com a máquina vinculada, a pessoa diz se é compra de peças ou de serviço; a categoria de compra é ela quem escolhe (como a obra)
   natureza?: "peca" | "servico";
+  corrigindo?: boolean;               // pediu "Tirar ou trocar item": a próxima mensagem é correção, não item novo
   cat_sugerida?: string;              // código sugerido pela IA (vai em primeiro no menu)
   tipo_antes?: "peca" | "material";   // o tipo antes de virar insumo (volta se a pessoa trocar para máquina)
   // peça para equipamento
