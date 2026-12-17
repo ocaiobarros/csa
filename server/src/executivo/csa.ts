@@ -130,9 +130,9 @@ export const csa = {
     chamar<{ ok: boolean; erro?: string; virou_pedido?: boolean; numero?: string }>("POST", { acao: "req_anotar" }, { empresa, cod, nota }),
   anexar: (empresa: string, cod: number, nome: string, mime: string, base64: string) =>
     chamar<{ ok: boolean; erro?: string; id?: number }>("POST", { acao: "req_anexar" }, { empresa, cod, nome, mime, base64 }),
-  criarRequisicao: (d: Record<string, unknown>) => chamar<{ ok: boolean; erro?: string; cod?: number; ref?: string; itens_com_produto?: number; itens_cadastrados?: string[]; itens_para_cadastro?: number; numero?: string | null }>("POST", { acao: "req_criar" }, d),
+  criarRequisicao: (d: Record<string, unknown>) => chamar<{ ok: boolean; erro?: string; cod?: number; ref?: string; itens_com_produto?: number; itens_cadastrados?: string[]; itens_para_cadastro?: number; itens_ja_existentes?: number; numero?: string | null }>("POST", { acao: "req_criar" }, d),
   equipBuscar: (q: string, limite = 8) => chamar<{ equipamentos: Equip[] }>("GET", { acao: "equip_buscar", q, limite }),
-  prodBuscar: (empresa: string, codigo: string, texto: string, limite = 5) => chamar<{ produtos: ProdutoOmie[]; similares?: string }>("GET", { acao: "prod_buscar", empresa, codigo, texto, limite }),
+  prodBuscar: (empresa: string, codigo: string, texto: string, limite = 5, alt = "") => chamar<{ produtos: ProdutoOmie[]; similares?: string }>("GET", { acao: "prod_buscar", empresa, codigo, texto, limite, alt }),
   situacao: (lista: { empresa: string; cod: number }[]) => chamar<{ situacao: Situacao[] }>("POST", { acao: "req_situacao" }, { lista }),
   aprovadores: () => chamar<{ aprovadores: { id: number; nome: string; perfil: string }[] }>("GET", { acao: "aprovadores" }),
   habilitados: () => chamar<{ habilitados: { origem: "painel" | "cadastro" | "teste"; usuario: number; nome: string; fone: string; como?: string | null }[] }>("GET", { acao: "habilitados" }),

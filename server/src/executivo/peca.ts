@@ -326,7 +326,7 @@ export async function passoPeca(fone: string, r: Rascunho): Promise<boolean> {
     }
     if (!it.buscado) {
       it.buscado = true;
-      const b = await csa.prodBuscar(r.empresa || EMPRESA_CATALOGO, it.codigo || "", [it.padrao || it.descricao, it.marca].filter(Boolean).join(" "), 5);
+      const b = await csa.prodBuscar(r.empresa || EMPRESA_CATALOGO, it.codigo || "", [it.padrao || it.descricao, it.marca].filter(Boolean).join(" "), 5, it.descricao);
       const lista = b.ok ? b.dados.produtos : [];
       const porCodigo = lista.filter((p) => p.por === "codigo");
       if (b.ok && b.dados.similares) it.similares = b.dados.similares.slice(0, 300);
@@ -650,7 +650,7 @@ export async function pesquisarCodigos(r: Rascunho): Promise<void> {
   // 09/12/2026: os itens são pesquisados ao mesmo tempo (a pesquisa é longa e a requisição espera por ela)
   const pesquisarItem = async (it: Item): Promise<void> => {
     // o cadastro do Omie como referência: pelo nome e pelo código informado (padrão de nome, NCM usado e se a peça já existe)
-    const ref = await csa.prodBuscar(r.empresa || EMPRESA_CATALOGO, it.codigo ?? "", it.padrao || it.descricao, 15).catch(() => null);
+    const ref = await csa.prodBuscar(r.empresa || EMPRESA_CATALOGO, it.codigo ?? "", it.padrao || it.descricao, 10, it.descricao).catch(() => null);
     const cadastro = ref?.ok ? ref.dados.produtos.map((x) => ({ codigo: x.codigo, descricao: x.descricao, ncm: x.ncm, familia: x.familia })) : [];
     const pergunta = JSON.stringify({ maquina: eq, peca: { descricao: it.padrao || it.descricao, marca: it.marca, atributos: it.atributos ?? it.spec,
       codigo_informado: it.codigo, alerta: it.codigo_alerta }, cadastro_omie: cadastro });
@@ -749,7 +749,7 @@ export function dadosEnvio(r: Rascunho): Record<string, unknown> {
     leitura: r.leitura ?? null,
     leitura2: r.leitura2 ?? null,
     itens: r.itens.map((it) => ({
-      descricao: it.padrao || it.descricao, qtde: it.qtde, unidade: it.unidade ?? "", codigo_peca: it.codigo ?? "", marca: it.marca ?? "",
+      descricao: it.padrao || it.descricao, pedido_como: it.descricao, qtde: it.qtde, unidade: it.unidade ?? "", codigo_peca: it.codigo ?? "", marca: it.marca ?? "",
       // 04/12/2026: só os atributos limpos (a IA tira o diálogo); similares, parecidos e duplicados vão em campos próprios
       especificacao: [it.atributos ?? it.spec, motor && /motor|bico|injet|turbin|pist|junta|bronzin|camisa/i.test(it.descricao) ? motor : "", it.sem_foto ? "SEM FOTO DA PEÇA" : ""]
         .filter(Boolean).join("; "),
