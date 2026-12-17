@@ -98,24 +98,28 @@ const IMG_OK = /^image\/(jpeg|png|webp|gif)$/;
 
 async function viaRedacao(sistema: string, pergunta: string, comFerramenta: boolean, modelo: string, chave: string, propria?: Ferramenta, imagens: Imagem[] = []): Promise<Saida | null> {
   const fotos = imagens.filter((i) => IMG_OK.test(i.mime)).slice(0, 4).map((i) => ({ type: "image", source: { type: "base64", media_type: i.mime, data: i.bytes.toString("base64") } }));
-  const conteudo = fotos.length ? [...fotos, { type: "text", text: pergunta.slice(0, 4000) }] : pergunta.slice(0, 4000);
-  const corpo: Record<string, unknown> = { model: modelo, max_tokens: 700, system: sistema, messages: [{ role: "user", content: conteudo }] };
+  // 17/12/2026: com ferramenta a resposta pode ser longa (lista de 16+ itens de requisição); com 700 tokens ela vinha cortada e sem itens
+  const limite = comFerramenta ? 12000 : 4000;
+  const conteudo = fotos.length ? [...fotos, { type: "text", text: pergunta.slice(0, limite) }] : pergunta.slice(0, limite);
+  const corpo: Record<string, unknown> = { model: modelo, max_tokens: comFerramenta ? 4096 : 700, system: sistema, messages: [{ role: "user", content: conteudo }] };
   if (comFerramenta) {
     const f = propria ? { name: propria.nome, description: propria.descricao, input_schema: propria.schema } : { name: FERRAMENTA.name, description: FERRAMENTA.description, input_schema: FERRAMENTA.schema };
     corpo.tools = [f];
     corpo.tool_choice = { type: "tool", name: f.name };
   }
-  const r = await comPrazo(25000, async (signal) => {
+  const r = await comPrazo(comFerramenta ? 60000 : 25000, async (signal) => {
     const res = await fetch(`${API_REDACAO}/messages`, {
       method: "POST", signal,
       headers: { "x-api-key": chave, "anthropic-version": VERSAO, "content-type": "application/json" },
       body: JSON.stringify(corpo),
     });
-    return { status: res.status, j: (await res.json().catch(() => null)) as { content?: { type: string; text?: string; input?: Record<string, unknown> }[]; error?: { message?: string } } | null };
+    return { status: res.status, j: (await res.json().catch(() => null)) as { content?: { type: string; text?: string; input?: Record<string, unknown> }[]; stop_reason?: string; error?: { message?: string } } | null };
   });
   if (!r) return falhou("redacao", "sem resposta (tempo esgotado)");
   if (r.status !== 200) return falhou("redacao", r.j?.error?.message || `HTTP ${r.status}`);
   const blocos = r.j?.content ?? [];
+  // resposta cortada no limite: os dados vêm incompletos (ex.: intenção sem a lista de itens); melhor falhar e cair no plano B
+  if (r.j?.stop_reason === "max_tokens" && comFerramenta) return falhou("redacao", "resposta cortada no limite de tamanho");
   const uso = blocos.find((b) => b.type === "tool_use");
   if (uso?.input && propria) return { texto: "", abrir_mesa: false, foco: null, dados: uso.input };
   if (uso?.input) return limpa(uso.input);

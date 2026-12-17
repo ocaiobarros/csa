@@ -93,15 +93,18 @@ interface Extraido { tipo?: "peca" | "material"; itens?: Item[]; empresa?: strin
 
 async function extrair(r: Rascunho, msg: string, perfil: string): Promise<Extraido | null> {
   const lista = await empresas();
-  const contexto = `Perfil: ${perfil}. Empresas: ${JSON.stringify(lista)}.\nJá anotado: ${JSON.stringify({ itens: r.itens, empresa: r.empresa, obra: r.obra?.nome ?? r.obra_texto, equipamento: r.equipamento, prefixo: r.prefixo, nivel: r.nivel })}\nMensagem: ${msg}`;
+  const contexto = `Perfil: ${perfil}. Empresas: ${JSON.stringify(lista)}.\nJá anotado: ${JSON.stringify({ itens: r.itens.map((i) => ({ descricao: i.descricao, qtde: i.qtde, unidade: i.unidade, codigo: i.codigo, marca: i.marca })), empresa: r.empresa, obra: r.obra?.nome ?? r.obra_texto, equipamento: r.equipamento, prefixo: r.prefixo, nivel: r.nivel })}\nMensagem: ${msg}`;
   const out = await perguntar(EXTRAIR, contexto, true, { nome: "requisicao", descricao: "Dados da requisição", schema: FERRAMENTA });
   return (out?.dados as Extraido | undefined) ?? null;
 }
 
+/** Lista escrita uma por linha, com a quantidade na frente ("10 - ABRAC PLASTICA", "02 BUCHA"): 2 ou mais linhas assim. */
+const pareceLista = (msg: string) => msg.split(/\n/).filter((l) => /^\s*[-•*]?\s*\d+(?:[.,]\d+)?\s*\S/.test(l)).length >= 2;
+
 /** Sem IA: cada linha "2 filtro de óleo" vira um item. */
 function itensSemIa(msg: string): Item[] {
   return msg.split(/\n|;/).map((l) => l.trim()).filter(Boolean).map((l) => {
-    const m = /^(\d+(?:[.,]\d+)?)\s*(un|und|unid|pç|pc|pcs|peças?|m|mt|metros?|kg|l|lt|litros?|cx|caixas?|rolos?|pares?|jogos?|sc|sacos?)?\.?\s+(?:de\s+)?(.+)$/i.exec(l);
+    const m = /^(\d+(?:[.,]\d+)?)\s*(?:x\s+)?(un|und|unid|pç|pc|pcs|peças?|m|mt|metros?|kg|l|lt|litros?|cx|caixas?|rolos?|pares?|jogos?|sc|sacos?)?\.?\s*[-–:]?\s+(?:de\s+)?(.+)$/i.exec(l.replace(/^[-•*]\s*/, ""));
     return m ? { qtde: Number(m[1].replace(",", ".")), unidade: m[2]?.toLowerCase(), descricao: m[3] } : { qtde: 1, descricao: l };
   }).filter((i) => i.descricao.length >= 2).slice(0, 40);
 }
@@ -207,7 +210,7 @@ export async function atenderRequisitante(n: Numero, e: { fone: string; wamid: s
     if (x?.intencao === "cancelar") return void (await escolherCancelamento(fone, n));
     if (x?.intencao === "chegou") return void (await iniciarRecebimento(fone, n));
     if (x?.intencao === "cobrar") return void (await escolher(fone, n, "cobrar"));
-    const pedindo = x ? x.intencao === "pedir" && (x.itens?.length ?? 0) > 0 : /\d/.test(msg) && itensSemIa(msg).length > 0;
+    const pedindo = x ? (x.intencao === "pedir" && (x.itens?.length ?? 0) > 0) || pareceLista(msg) : /\d/.test(msg) && itensSemIa(msg).length > 0;
     if (!pedindo) {
       if (x?.intencao === "outro" && msg.length > 12) return void (await responderLivre(n, fone, msg, e.tipo === "audio"));
       return void (await saudar(n, fone, e.tipo === "audio"));
@@ -299,7 +302,8 @@ async function conversa(n: Numero, fone: string, r: Rascunho, msg: string, pront
   const antes = JSON.stringify(r.itens);
   if (x) aplicar(r, x, lista);
   if (!r.tipo && r.itens.length) r.tipo = n.perfil === "manutencao" ? "peca" : "material";
-  if (!x) {
+  if (!x || (!x.itens?.length && pareceLista(msg) && r.esperando !== "detalhe")) {
+    // 17/12/2026: sem IA, ou a IA não devolveu a lista (Tiago mandou 16 linhas e nada foi anotado): cada linha vira um item
     const it = itensSemIa(msg);
     if (it.length) { r.itens = r.esperando === "detalhe" ? r.itens : [...r.itens, ...it]; r.itens_ok = false; }
   }

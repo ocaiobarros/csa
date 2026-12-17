@@ -862,6 +862,17 @@ async function main(): Promise<void> {
     "vai ao Compras como serviço, na categoria escolhida, sem pesquisa de código " + JSON.stringify({ s: csv.servico, c: csv.categoria, o: csv.observacao }));
   await query("UPDATE public.exec_requisicoes SET encerrada=true WHERE cod_omie=$1", [777000 + criadas.length]);
 
+  console.log("\n== 17d4. Lista de 16 linhas (Tiago, 17/12/2026): a IA não devolveu os itens, cada linha vira um item");
+  await toque(MAN, "req:nova");
+  await toque(MAN, "tp:peca");
+  iaReq = { intencao: "pedir" };
+  saidas = [];
+  await atender(msg(MAN, { texto: "10 - ABRAC PLASTICA 100 X 2,5 MM\n40 - ABRAC PLASTICA 283 X 4,8 MM\n02 - BUCHA SENSOR ABS\n01 metro - MANGUEIRA COMB C/LONA 5X10\n01 VALVULA RELE M16XM16" }));
+  const al = saidas.at(-1);
+  ok(!!al?.corpo.includes("• 10 ABRAC PLASTICA 100 X 2,5 MM") && al.corpo.includes("• 1 metro MANGUEIRA COMB C/LONA 5X10") && al.corpo.includes("• 1 VALVULA RELE M16XM16")
+    && al.botoes[0] === "req:itens_ok", "anota cada linha da lista, com a quantidade e sem o traço " + JSON.stringify(al?.corpo));
+  await toque(MAN, "req:cancelar");
+
   console.log("\n== 17e. Caminhão de obra controlado por horas: horímetro e km");
   iaReq = { intencao: "pedir", itens: [{ descricao: "filtro de ar", qtde: 1, codigo: "P828889" }], prefixo: "OOJ7E65" };
   await atender(msg(MAN, { texto: "1 filtro de ar P828889 pro caminhão OOJ7E65" }));
