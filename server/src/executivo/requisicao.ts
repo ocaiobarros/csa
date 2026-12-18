@@ -241,7 +241,7 @@ async function saudar(n: Numero, fone: string, _emAudio = false): Promise<void> 
   const abertas = await query<{ n: number }>("SELECT count(*)::int AS n FROM public.exec_requisicoes WHERE fone=$1 AND NOT encerrada AND etapa NOT IN ('cancelada','removida')", [fone]);
   const k = abertas.rows[0].n;
   await menu(fone, `${variar(["Oi", "Opa", "Fala"])}, ${primeiro(n)}! Aqui é o CSA-Infra+, do Compras.`
-    + (k ? ` Você tem ${k} requisição${k > 1 ? "ões" : ""} em andamento.` : "")
+    + (k ? ` Você tem ${k} requisiç${k > 1 ? "ões" : "ão"} em andamento.` : "")
     + "\n\nO que você precisa? Pode escrever do seu jeito, mandar áudio ou escolher aqui.", "Ver opções", MENU_SOLICITANTE);
 }
 

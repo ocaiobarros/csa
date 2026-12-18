@@ -24,7 +24,7 @@ type Seguir = () => Promise<void>;
 
 const um = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 export const eqNome = (e: Equip) => `${e.patrimonio} · ${e.descricao}`;
-export const numero = (v: number, u: "h" | "km") => `${v.toLocaleString("pt-BR", { maximumFractionDigits: u === "h" ? 1 : 0 })} ${u}`;
+export const numero = (v: number, u: "h" | "km") => `${v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} ${u}`;
 const medidorNome = (u: "h" | "km") => (u === "km" ? "hodômetro (km)" : "horímetro");
 /** Medidores do equipamento: o principal (o da preventiva) e, no caminhão de obra controlado por horas, também o km. */
 const principal = (r: Rascunho): "h" | "km" => r.eq?.medidor ?? "h";
