@@ -11,6 +11,9 @@ import { generica } from "../src/executivo/peca";
 import { mudancas } from "../src/executivo/requisicao";
 import { rodadaFiscal } from "../src/executivo/fiscal";
 import { signToken } from "../src/auth/jwt";
+import { registrarCobranca, podeEnviarModelo, gastoDoMes } from "../src/lib/limiteMeta";
+import { modelo } from "../src/executivo/envio";
+import { sendTemplateCloud } from "../src/whatsapp/cloud";
 
 process.env.CSA_URL = "https://csa.teste";
 process.env.CSA_CHAVE = "c".repeat(48);
@@ -1251,6 +1254,37 @@ async function main(): Promise<void> {
       && mudancas(null, { ...b, cadastro: [f("criado")] }).frases.length === 0
       && mudancas({ ...b, cadastro: [f("criado")] }, { ...b, cadastro: [f("criado")] }).frases.length === 0,
       "sem mudança, primeira leitura ou cadastro automático: não repete aviso");
+  }
+
+  console.log("\n== 16. Trava de gasto da Meta (21/12/2026: R$ 300 por mês, aviso só para o Caio)");
+  {
+    await query("TRUNCATE public.wa_custo, public.wa_custo_aviso");
+    process.env.WA_LIMITE_MENSAL_BRL = "0.7"; process.env.WA_CAMBIO_USD_BRL = "6"; process.env.WA_LIMITE_AVISAR = CAIO; // 15 utility = R$ 0,61 = 87%
+    janelaFechada = false;
+    const st = (id: string, billable: boolean, category = "utility") => ({ id, status: "sent", recipient_id: SERGIO, pricing: { billable, category, pricing_model: "PMP", type: billable ? "regular" : "free_customer_service" } });
+    await registrarCobranca(st("wamid.g1", false));
+    await registrarCobranca({ id: "wamid.g0", status: "delivered", recipient_id: SERGIO });
+    ok(await gastoDoMes(true) === 0, "grátis e status sem preço não contam");
+    saidas = [];
+    for (let i = 1; i <= 15; i++) await registrarCobranca(st("wamid.u" + i, true));
+    await registrarCobranca(st("wamid.u1", true)); // o mesmo status de novo (sent e delivered): conta uma vez
+    const g = await gastoDoMes(true);
+    ok(Math.abs(g - 15 * 0.0068 * 6) < 1e-9, `15 modelos utility = R$ ${g.toFixed(4)} (repetido não conta)`);
+    ok(saidas.length === 1 && saidas[0].to === CAIO && saidas[0].corpo.includes("80% do limite"), "aos 80%: avisa só o Caio, uma vez");
+    ok(await podeEnviarModelo("exec_cobranca_prazo", SERGIO) === false, "perto do limite: o próximo modelo passaria, fica bloqueado");
+    process.env.WA_LIMITE_MENSAL_BRL = "300";
+    ok(await podeEnviarModelo("exec_cobranca_prazo", SERGIO) === true, "abaixo do limite: modelo liberado");
+    process.env.WA_LIMITE_MENSAL_BRL = "0.7";
+    for (let i = 16; i <= 30; i++) await registrarCobranca(st("wamid.u" + i, true));
+    ok(saidas.length === 2 && saidas[1].to === CAIO && saidas[1].corpo.includes("chegou ao limite"), "aos 100%: avisa o Caio que suspendeu");
+    saidas = [];
+    const r = await modelo(SERGIO, "exec_cobranca_prazo", ["1"]);
+    ok(!r.ok && saidas.length === 0, "limite: o modelo da Helena não sai para a Meta");
+    ok(await sendTemplateCloud(SERGIO, "lembrete_terere", "pt_BR", ["x"]) === false && saidas.length === 0, "limite: o modelo do lembrete também não sai");
+    await atender(msg(SERGIO, { texto: "oi" }));
+    ok(saidas.length > 0 && saidas.every((x) => x.type !== "template"), "limite: responder quem escreve (grátis) continua");
+    process.env.WA_LIMITE_MENSAL_BRL = "300"; delete process.env.WA_LIMITE_AVISAR;
+    await query("TRUNCATE public.wa_custo, public.wa_custo_aviso");
   }
 
   const log = await query<{ direcao: string; n: number }>("SELECT direcao, count(*)::int AS n FROM public.exec_log GROUP BY direcao");

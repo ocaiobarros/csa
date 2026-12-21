@@ -11,6 +11,7 @@
 //   WHATSAPP_CLOUD_APP_SECRET       (App Secret do app; valida a assinatura)
 
 import { logSystem } from "../lib/syslog";
+import { podeEnviarModelo } from "../lib/limiteMeta";
 
 const GRAPH = "https://graph.facebook.com/v21.0";
 
@@ -86,6 +87,7 @@ export async function sendTextCloud(phone: string, text: string): Promise<boolea
 export async function sendTemplateCloud(phone: string, name: string, lang: string, bodyParams: string[]): Promise<boolean> {
   const { phoneNumberId, token } = cloudConfig();
   if (!token || !phoneNumberId) return false;
+  if (!(await podeEnviarModelo(name, toDigits(phone)))) return false; // trava de gasto (lib/limiteMeta.ts)
   try {
     const res = await graphPost(`${phoneNumberId}/messages`, {
       messaging_product: "whatsapp",

@@ -11,6 +11,7 @@ import { processInbound } from "../whatsapp/router";
 import { handleIncomingMedia } from "../whatsapp/media";
 import { cloudConfig, sendTextCloud, sendImageCloud, downloadCloudMedia } from "../whatsapp/cloud";
 import { logSystem } from "../lib/syslog";
+import { registrarCobranca } from "../lib/limiteMeta";
 import { query } from "../db";
 import { atender as atenderExecutivo, type Entrada } from "../executivo/helena";
 
@@ -89,6 +90,7 @@ async function persistInbound(body: any): Promise<any[]> {
         if (res.rowCount > 0) fresh.push(msg); // só as novas (reentrega = rowCount 0)
       }
       for (const st of value.statuses ?? []) {
+        await registrarCobranca(st); // trava de gasto da Meta (lib/limiteMeta.ts)
         if (st.status === "failed") {
           await logSystem("whatsapp-cloud", "warn", "Status de envio: failed", { to: st.recipient_id, errors: st.errors });
         }

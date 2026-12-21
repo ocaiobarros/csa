@@ -4,6 +4,7 @@
 import { cloudConfig } from "../whatsapp/cloud";
 import { logSystem } from "../lib/syslog";
 import { query } from "../db";
+import { podeEnviarModelo } from "../lib/limiteMeta";
 
 const GRAPH = "https://graph.facebook.com/v21.0";
 
@@ -110,6 +111,11 @@ async function nomeModelo(nome: string): Promise<string> {
 
 export async function modelo(fone: string, nomePedido: string, params: string[], botoesPayload: string[] = []): Promise<Envio> {
   const nome = await nomeModelo(nomePedido);
+  if (!(await podeEnviarModelo(nome, fone))) {
+    const r: Envio = { ok: false, janelaFechada: false, erro: "limite mensal de gasto do WhatsApp" };
+    await registrar(fone, "saida", "modelo:" + nome, null, params.join(" | "), r);
+    return r;
+  }
   const components: unknown[] = [];
   if (params.length) components.push({ type: "body", parameters: params.map((t) => ({ type: "text", text: corta(t.replace(/\s+/g, " ").trim() || "-", 300) })) });
   botoesPayload.forEach((p, i) => components.push({ type: "button", sub_type: "quick_reply", index: String(i), parameters: [{ type: "payload", payload: p }] }));
